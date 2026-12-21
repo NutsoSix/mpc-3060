@@ -1,0 +1,82 @@
+# MPC 3060
+
+[![CI](https://github.com/NutsoSix/mpc-3060/actions/workflows/ci.yml/badge.svg)](https://github.com/NutsoSix/mpc-3060/actions/workflows/ci.yml)
+
+<img src="docs/icon.png" width="96" align="right" alt="">
+
+A vintage-style drum sampler and sequencer for Windows (VST3 and a standalone
+app with ASIO): 16 pads x 4 banks, a switchable 12-bit non-linear / 16-bit
+linear converter at a variable DAC clock, per-pad elastic warp and ADSR, a NAM
+Matrix, CLASSIC SEQ and Ableton Live import. It is an original instrument, not
+affiliated with Akai Professional. Its successor
+[SECTOR 3060](https://github.com/NutsoSix/sector-3060) adds the complete
+SECTOR-9 disk sampler engine.
+
+![MPC 3060](docs/main.png)
+
+## Download
+
+Get **MPC3060-1.7.0-Windows-Setup.exe** from the
+[latest release](https://github.com/NutsoSix/mpc-3060/releases/latest).
+It installs the VST3 instrument, the standalone app and the manuals. The full
+source is on the same page.
+
+Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime, which
+comes with current Windows.
+
+## New in 1.7.0: REF SYS
+
+The new **REF SYS ↗** chip (under LIBRARY ↗) opens a window that plays the
+whole mix on an **ultra-high-end hi-fi rig in a listening room**, just before
+the limiter: full-range towers near the front wall, linear monoblocks,
+low-loss cabling. It is the same house model as Aether NAM 0.15.0's Cab stage
+and SECTOR 3060's REF SYS; no product is measured or named.
+
+- **Room**: early reflections from the side and back walls (7 to 27 ms).
+- **Stage**: width with a locked centre, so the speakers "disappear".
+- **Wall Bass**: boundary bass from the front wall, 0 to +5 dB at 90 Hz.
+- **Mix**, plus the ON switch. Off by default, so old sessions sound as before.
+
+Zero latency, no compression, no added distortion. Also in 1.7.0: LIBRARY ↗
+opens the LIBRARY window again (it opened SEQUENCE in 1.6.0), and MPC 3060 is
+now free software under the GNU AGPLv3.
+
+## What it does
+
+- 4 programs of 64 pads (4 banks of 16). Every pad has trim, an elastic warp
+  editor, ADSR, punch, formant, stretch and mute groups.
+- **MPC 60 / MPC 3000 engines**: 12-bit non-linear or 16-bit linear storage,
+  a variable DAC clock (8-48 kHz), stair-step or smoothed reading, and the
+  analog output stage of each.
+- **Bus**: drive, converter, jitter, a **NAM** model (`.nam`) or native
+  saturator, a resonant lowpass, REF SYS and a limiter. The NAM Matrix lets
+  the model's level move stretch, formant, punch, pitch, cutoff, drive or
+  decay.
+- **CLASSIC SEQ**: a built-in sequencer with 16 tracks per sequence, step,
+  grid, perform and song views, timing correct, swing and `.mid` drag in and
+  out, in its own windows.
+- **Ableton Live files**: drop `.adg`, `.adv`, `.alc`, `.als` and `.agr` files
+  in. Drum Racks load as kits, sets load as sequences.
+- **LIBRARY**: one browser for Ableton's libraries, your sample folders and
+  sampler disk images (Akai, Ensoniq, Roland, E-mu, Kurzweil), with history
+  and undo.
+
+The full manual is in [docs/USER_MANUAL.md](docs/USER_MANUAL.md); a guide to
+the sound is in [docs/SOUND-AND-USE.txt](docs/SOUND-AND-USE.txt). Both are also
+installed with the plugin.
+
+## Build from source
+
+The full source is in this repository; see [BUILD.md](BUILD.md). You need
+Visual Studio 2022, CMake and JUCE 9.0.1. Every release also carries the same
+source as `MPC3060-x.y.z-source.zip`. GitHub Actions builds it and runs the
+tests on every push.
+
+## License
+
+GNU AGPLv3, see [LICENSE](LICENSE). JUCE is used under its AGPLv3 option.
+The source of every release is attached to it. Third-party components are
+listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+MPC, Akai, Roland, Ensoniq, E-mu, Kurzweil and Ableton are trademarks of their
+owners. MPC 3060 is not affiliated with, endorsed by or licensed from them.
