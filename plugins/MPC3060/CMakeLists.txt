@@ -79,7 +79,7 @@ juce_add_plugin(MPC3060
     PLUGIN_CODE M306
     FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "MPC 3060"
-    VERSION 1.7.2
+    VERSION 1.8.0
     DESCRIPTION "Hybrid drum sampler - 12-bit AD7548 converter, variable DAC clock, elastic warp, NAM matrix page"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
@@ -249,6 +249,26 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Tests/MPC3060SeqSmoke.cpp")
     target_include_directories(MPC3060SeqSmoke PRIVATE $<TARGET_PROPERTY:MPC3060,INCLUDE_DIRECTORIES>)
     target_compile_definitions(MPC3060SeqSmoke PRIVATE $<TARGET_PROPERTY:MPC3060,COMPILE_DEFINITIONS>)
     target_link_libraries(MPC3060SeqSmoke PRIVATE MPC3060)
+endif()
+
+# Turns every panel control on the real processor and fails when one does nothing.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Tests/MPC3060Controls.cpp")
+    juce_add_console_app(MPC3060Controls PRODUCT_NAME "MPC3060Controls")
+    target_sources(MPC3060Controls PRIVATE
+        Tests/MPC3060Controls.cpp
+        $<TARGET_OBJECTS:MPC3060NamCore>)
+    target_include_directories(MPC3060Controls PRIVATE
+        Source
+        "${NAM_ROOT}"
+        "${NAM_ROOT}/Dependencies/eigen"
+        "${NAM_ROOT}/Dependencies/nlohmann")
+    target_compile_features(MPC3060Controls PRIVATE cxx_std_20)
+    # The JUCE module code lives in the plugin's shared-code library; borrow its
+    # include paths and definitions instead of compiling the modules again.
+    target_include_directories(MPC3060Controls PRIVATE $<TARGET_PROPERTY:MPC3060,INCLUDE_DIRECTORIES>)
+    target_compile_definitions(MPC3060Controls PRIVATE $<TARGET_PROPERTY:MPC3060,COMPILE_DEFINITIONS>)
+    target_link_libraries(MPC3060Controls PRIVATE MPC3060)
+    target_compile_definitions(MPC3060Controls PRIVATE "CONTROLS_NAM_DIR=\"${NAM_ROOT}/example_models\"")
 endif()
 
 if(WIN32 AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Tests/MPC3060UiHost.cpp")

@@ -1,5 +1,21 @@
 # Changelog - MPC 3060
 
+## 1.8.0 - 2026-12-23: FORMANT and the pad controls work
+
+- **Fixed:** on a captured pad (**M** badge: Alt-click, or any pad opened in PAD
+  EDIT) the TUNE, DECAY, STRETCH, FORMANT and PUNCH knobs and the NAM matrix did
+  nothing. A captured pad now keeps its own values and moves with the knobs from
+  there. Knobs you do not touch leave it exactly as captured.
+- **New FORMANT:** a real formant shift. It moves the vocal character up or down
+  and leaves the pitch, length and level alone. Before it was a mild tone bump
+  around 900 Hz, hard to hear and almost gone behind a NAM model. A session that
+  uses FORMANT will sound different; at 0 st nothing changes.
+- **Fixed:** COMPANDING could not be heard. 55 % (the default) sounds as before;
+  above it the quiet part of a hit comes up, below it drops. Sessions with
+  another setting will sound different.
+- **Fixed:** capturing a pad while the NAM matrix was on STRETCH, FORMANT or PUNCH
+  applied the matrix twice, so the pad changed when it was captured.
+
 ## 1.7.2 - 2026-12-22: file windows open in front
 
 - **Fixed:** file windows (samples, programs, NAM models, disk images, folders) now belong to the window they were
