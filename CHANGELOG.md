@@ -1,5 +1,13 @@
 # Changelog - MPC 3060
 
+## 1.7.2 - 2026-12-22: file windows open in front
+
+- **Fixed:** file windows (samples, programs, NAM models, disk images, folders) now belong to the window they were
+  opened from and come to the front. Before, one could open behind the DAW,
+  and the plugin then looked frozen.
+- A second click on the button shows the open file window again.
+- The sound and saved sessions are unchanged.
+
 ## 1.7.1 - 2026-12-22: NutsoSix
 
 - **Publisher is now NutsoSix** (was Noizefield) in the plugin, the installer

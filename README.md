@@ -16,13 +16,21 @@ SECTOR-9 disk sampler engine.
 
 ## Download
 
-Get **MPC3060-1.7.1-Windows-Setup.exe** from the
+Get **MPC3060-1.7.2-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/mpc-3060/releases/latest).
 It installs the VST3 instrument, the standalone app and the manuals. The full
 source is on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime, which
 comes with current Windows.
+
+## New in 1.7.2: file windows open in front
+
+- **Fixed:** file windows (samples, programs, NAM models, disk images, folders) now belong to the window they were
+  opened from and come to the front. Before, one could open behind the DAW,
+  and the plugin then looked frozen.
+- A second click on the button shows the open file window again.
+- The sound and saved sessions are unchanged.
 
 ## New in 1.7.0: REF SYS
 

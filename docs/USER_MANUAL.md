@@ -1,6 +1,6 @@
 # MPC 3060 — User Manual
 
-Version 1.7.1 “REF SYS” · Windows VST3 + Standalone · Built with Audio Plugin
+Version 1.7.2 “REF SYS” · Windows VST3 + Standalone · Built with Audio Plugin
 Coder (APC)
 
 MPC 3060 is a vintage-style drum sampler: 16 pads × 4 banks, a switchable
