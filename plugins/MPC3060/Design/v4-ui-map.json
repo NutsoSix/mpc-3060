@@ -561,7 +561,7 @@
     {
       "id": "seqwin-chip",
       "component": "chip",
-      "label": "SEQUENCE ↗",
+      "label": "SEQUENCE",
       "cell": {
         "x": 1.5,
         "y": 38.5,
@@ -572,7 +572,7 @@
     {
       "id": "swingwin-chip",
       "component": "chip",
-      "label": "SWING ↗",
+      "label": "SWING",
       "cell": {
         "x": 8.25,
         "y": 38.5,
@@ -583,7 +583,7 @@
     {
       "id": "progwin-chip",
       "component": "chip",
-      "label": "PROGRAM ↗",
+      "label": "PROGRAM",
       "cell": {
         "x": 15.0,
         "y": 38.5,
@@ -594,7 +594,7 @@
     {
       "id": "libwin-chip",
       "component": "chip",
-      "label": "LIBRARY ↗",
+      "label": "LIBRARY",
       "cell": {
         "x": 21.75,
         "y": 38.5,
@@ -605,7 +605,7 @@
     {
       "id": "refsys-chip",
       "component": "chip",
-      "label": "REF SYS ↗",
+      "label": "REF SYS",
       "cell": {
         "x": 21.75,
         "y": 40.75,

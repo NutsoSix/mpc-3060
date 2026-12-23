@@ -176,10 +176,11 @@ MPC3060AudioProcessorEditor::MPC3060AudioProcessorEditor (MPC3060AudioProcessor&
             [this] (const juce::Array<juce::var>& args, juce::WebBrowserComponent::NativeFunctionCompletion complete)
             {
                 const auto page = args.size() >= 1 ? args[0].toString() : juce::String ("seq");
-                juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MPC3060AudioProcessorEditor> (this), page]
+                const bool own = args.size() >= 2 && (bool) args[1];
+                juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MPC3060AudioProcessorEditor> (this), page, own]
                 {
                     if (safe != nullptr)
-                        safe->openPopWindow (page);
+                        { if (own) safe->openOwnWindow (page); else safe->openPopWindow (page); }
                 });
                 complete ({});
             })
@@ -347,23 +348,99 @@ MPC3060AudioProcessorEditor::MPC3060AudioProcessorEditor (MPC3060AudioProcessor&
             juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MPC3060AudioProcessorEditor> (this), name]
             {
                 if (safe != nullptr)
-                    safe->openPopWindow (name);
+                    safe->openOwnWindow (name);
             });
         }
 }
 
 MPC3060AudioProcessorEditor::~MPC3060AudioProcessorEditor()
 {
+    mainPages.reset();
+    dockedPages.clear();
     refSysWindow.reset();
     popWindows.clear();
+}
+
+//==============================================================================
+// Pages inside the main window
+//==============================================================================
+
+std::unique_ptr<juce::DocumentWindow> MPC3060AudioProcessorEditor::makeDocked (const juce::String& page)
+{
+    if (page == "refsys") return std::make_unique<RefSysWindow> (*this, audioProcessor, true);
+    return std::make_unique<PopWindow> (*this, audioProcessor, page, true);
+}
+
+juce::DocumentWindow* MPC3060AudioProcessorEditor::ownWindowFor (const juce::String& page) const
+{
+    if (page == "refsys") return refSysWindow.get();
+    if (auto it = popWindows.find (page); it != popWindows.end()) return it->second.get();
+    return nullptr;
+}
+
+void MPC3060AudioProcessorEditor::openPopWindow (const juce::String& pageIn)
+{
+    static const std::vector<MainPages::Tab> tabs { { "", "PADS" }, { "seq", "SEQUENCE" }, { "swing", "SWING" }, { "program", "PROGRAM" }, { "library", "LIBRARY" }, { "refsys", "REF SYS" } };
+    juce::String page ("seq");
+    for (const auto& t : tabs)
+        if (t.page == pageIn && pageIn.isNotEmpty()) page = pageIn;
+
+    // Already open as its own window: bring that one to the front.
+    if (auto* w = ownWindowFor (page); w != nullptr && w->isVisible())
+    {
+        w->setMinimised (false);
+        w->toFront (true);
+        return;
+    }
+
+    if (mainPages == nullptr)
+    {
+        // Later, not inside the button's own click: OWN WINDOW removes the page.
+        const auto later = [this] (void (*what) (MPC3060AudioProcessorEditor&, const juce::String&))
+        {
+            return [safe = juce::Component::SafePointer<MPC3060AudioProcessorEditor> (this), what] (const juce::String& p)
+            {
+                juce::MessageManager::callAsync ([safe, what, p] { if (safe != nullptr) what (*safe, p); });
+            };
+        };
+        mainPages = std::make_unique<MainPages> (tabs,
+            later ([] (MPC3060AudioProcessorEditor& e, const juce::String& p) { if (p.isEmpty()) e.showPads(); else e.openPopWindow (p); }),
+            later ([] (MPC3060AudioProcessorEditor& e, const juce::String& p) { e.openOwnWindow (p); }));
+        addChildComponent (*mainPages);
+        mainPages->setBounds (getLocalBounds());
+    }
+
+    auto& docked = dockedPages[page];
+    if (docked == nullptr)
+        docked = makeDocked (page);
+    mainPages->show (page, docked->getContentComponent());
+    mainPages->setVisible (true);
+    if (webView != nullptr)
+        webView->setVisible (false);
+}
+
+void MPC3060AudioProcessorEditor::showPads()
+{
+    if (webView != nullptr)
+        webView->setVisible (true);
+    if (mainPages != nullptr)
+    {
+        mainPages->show ({}, nullptr);
+        mainPages->setVisible (false);
+    }
 }
 
 //==============================================================================
 // CLASSIC SEQ pop-out windows
 //==============================================================================
 
-void MPC3060AudioProcessorEditor::openPopWindow (const juce::String& pageIn)
+void MPC3060AudioProcessorEditor::openOwnWindow (const juce::String& pageIn)
 {
+    // It moves out of the main window: one place at a time.
+    if (mainPages != nullptr && mainPages->page() == pageIn)
+        showPads();
+    dockedPages.erase (pageIn);
+
     // 1.7.0: the REF SYS window (the master's reference system), native.
     if (pageIn == "refsys")
     {
@@ -534,6 +611,8 @@ void MPC3060AudioProcessorEditor::resized()
 {
     if (webView != nullptr)
         webView->setBounds (getLocalBounds());
+    if (mainPages != nullptr)
+        mainPages->setBounds (getLocalBounds());
 
     snapWindowToAspect();
 }

@@ -1,5 +1,25 @@
 # Changelog - MPC 3060
 
+## 1.10.0 - 2026-12-23: one window, modes in one click
+
+- **Everything in the main window.** SEQUENCE, SWING, PROGRAM, LIBRARY, and REF SYS
+  open in the plugin window, with tabs along the top to go between them and back to
+  the PADS. The plugin window keeps its size.
+- **OWN WINDOW** (top right), or a right-click on a button of the panel, still opens a page
+  as a separate window, for example on a second screen. Closing that brings it back to
+  the main window the next time you open it. Sessions with open windows reopen them.
+- **Pick a mode instead of stepping round to it.** A click on the NAM MATRIX target,
+  GRID, STEPS, EARLY, LAYOUT, or a pad's SWING or 96 PPQ shows every mode with the
+  current one lit; one more click sets it. Esc or a click elsewhere leaves it as it was.
+- **The mouse wheel steps through the modes** in both directions, on these and
+  on the engine switch. It stops at the last one. Shift-click steps back.
+- **LAYOUT** changes the bank's pads, so it is only applied when you click its name.
+- **Fixed:** a mode could jump back for a moment, or stay on the old one, after quick
+  changes.
+- The NAM chip goes back to the page you came from (TRIM, WARP or ENV), not always TRIM.
+- **Fixed:** a stray character in the names of the Ableton libraries (LIBRARY).
+- Switches with two positions still change with one click.
+
 ## 1.9.0 - 2026-12-23: finer velocity
 
 - **Velocity finer than 127 steps.** When the DAW sends it (MIDI 2.0 keyboards,

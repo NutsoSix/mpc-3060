@@ -372,9 +372,9 @@
       el('div', { class: 'group' }, undoB, redoB),
       el('div', { class: 'spacer' }),
       el('div', { class: 'group' },
-        btn('SWING ↗', () => invoke('openWindow', 'swing'), 'small cyan'),
-        btn('PROGRAM ↗', () => invoke('openWindow', 'program'), 'small cyan'),
-        btn('LIBRARY ↗', () => invoke('openWindow', 'library'), 'small cyan')));
+        btn('SWING', () => invoke('openWindow', 'swing'), 'small cyan'),
+        btn('PROGRAM', () => invoke('openWindow', 'program'), 'small cyan'),
+        btn('LIBRARY', () => invoke('openWindow', 'library'), 'small cyan')));
 
     onRefresh(() => {
       const t = T();
@@ -506,7 +506,7 @@
       el('div', { class: 'row' }, el('label', {}, 'PROGRAM'), progSel),
       el('div', { class: 'row' }, el('label', {}, 'LEVEL'), level, levelV),
       el('div', { class: 'row' }, el('label', {}, 'TIMING'), follow),
-      el('div', { class: 'row' }, el('label', {}, 'NOTE VALUE'), nv, btn('SWING ↗', () => invoke('openWindow', 'swing'), 'small cyan')),
+      el('div', { class: 'row' }, el('label', {}, 'NOTE VALUE'), nv, btn('SWING', () => invoke('openWindow', 'swing'), 'small cyan')),
       el('div', { class: 'row' }, el('label', {}, 'OWN SWING'), swing, swingV),
       el('div', { class: 'row' }, el('label', {}, 'HUMAN TIME'), hT, hTv),
       el('div', { class: 'row' }, el('label', {}, 'HUMAN VEL'), hV, hVv),
@@ -1189,8 +1189,8 @@
     root.append(el('div', { class: 'app' },
       el('div', { class: 'bar' }, big, swing, classic,
         el('div', { class: 'spacer' }),
-        btn('SEQUENCE ↗', () => invoke('openWindow', 'seq'), 'small cyan'),
-        btn('PROGRAM ↗', () => invoke('openWindow', 'program'), 'small cyan')),
+        btn('SEQUENCE', () => invoke('openWindow', 'seq'), 'small cyan'),
+        btn('PROGRAM', () => invoke('openWindow', 'program'), 'small cyan')),
       el('div', { class: 'view show', style: 'overflow:auto' },
         el('div', { class: 'panel' },
           el('h3', {}, 'GROOVE · DAW MIDI AND EVERY TRACK ON FOLLOW GROOVE'),
@@ -1376,9 +1376,9 @@
         btn('LOAD…', () => invoke('loadProgram', view()), 'small'),
         btn('FOLDER', () => seq('revealFolder', { folder: 'Programs' }), 'small'),
         el('div', { class: 'spacer' }),
-        btn('SEQUENCE ↗', () => invoke('openWindow', 'seq'), 'small cyan'),
-        btn('SWING ↗', () => invoke('openWindow', 'swing'), 'small cyan'),
-        btn('LIBRARY ↗', () => invoke('openWindow', 'library'), 'small cyan')),
+        btn('SEQUENCE', () => invoke('openWindow', 'seq'), 'small cyan'),
+        btn('SWING', () => invoke('openWindow', 'swing'), 'small cyan'),
+        btn('LIBRARY', () => invoke('openWindow', 'library'), 'small cyan')),
       el('div', { class: 'main' },
         el('div', { class: 'center' }, el('div', { class: 'view show' },
           el('div', { class: 'hint' }, 'A program is a kit of 64 pads. Sequence tracks pick a program, so the same notes can play another kit. Click a pad to select (and play it, on the active program); drop audio files on a pad to load them.'),
@@ -1504,8 +1504,8 @@
     root.append(el('div', { class: 'app' },
       el('div', { class: 'bar' }, el('span', { class: 'tag' }, 'LIBRARY'), tabs, search, kindSeg, autoB, stopB,
         el('div', { class: 'spacer' }),
-        btn('SEQUENCE ↗', () => invoke('openWindow', 'seq'), 'small cyan'),
-        btn('PROGRAM ↗', () => invoke('openWindow', 'program'), 'small cyan')),
+        btn('SEQUENCE', () => invoke('openWindow', 'seq'), 'small cyan'),
+        btn('PROGRAM', () => invoke('openWindow', 'program'), 'small cyan')),
       el('div', { class: 'main' }, side, center, right)));
 
     // Files dropped on the list load straight to the target.

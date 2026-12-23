@@ -8,6 +8,7 @@
 #include "PluginProcessor.h"
 #include "NativePopups.h"   // file windows stay above the DAW
 #include "PopWindow.h"
+#include "MainPages.h"
 #include "RefSysWindow.h"
 
 #include <map>
@@ -28,7 +29,9 @@ public:
     void resized() override;
 
     // ---- CLASSIC SEQ pop-out windows (v1.5.0) ------------------------------
-    void openPopWindow (const juce::String& page);
+    void openPopWindow (const juce::String& page);   // in the main window, unless it is open as its own
+    void openOwnWindow (const juce::String& page);
+    void showPads();
     void closePopWindow (const juce::String& page);
     juce::var startDragMidi (int seqIndex, int track, bool baked, juce::Component* source);
     juce::var startDragToDaw (const juce::String& kind, int index);
@@ -101,6 +104,12 @@ private:
     // Last member: the pop-out windows go first when the editor closes.
     std::map<juce::String, std::unique_ptr<PopWindow>> popWindows;
     std::unique_ptr<RefSysWindow> refSysWindow;   // 1.7.0: the REF SYS window
+
+    // The pages inside the main window, built on first use and kept until the editor closes.
+    std::unique_ptr<juce::DocumentWindow> makeDocked (const juce::String& page);
+    juce::DocumentWindow* ownWindowFor (const juce::String& page) const;
+    std::map<juce::String, std::unique_ptr<juce::DocumentWindow>> dockedPages;
+    std::unique_ptr<MainPages> mainPages;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MPC3060AudioProcessorEditor)
 };

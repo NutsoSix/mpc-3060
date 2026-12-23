@@ -1,6 +1,6 @@
 # MPC 3060 — User Manual
 
-Version 1.9.0 · Windows VST3 + Standalone · Built with Audio Plugin
+Version 1.10.0 · Windows VST3 + Standalone · Built with Audio Plugin
 Coder (APC)
 
 MPC 3060 is a vintage-style drum sampler: 16 pads × 4 banks, a switchable
@@ -63,6 +63,12 @@ resource files to keep together.
 
 ## 3. Interface
 
+**One window.** SEQUENCE, SWING, PROGRAM, LIBRARY, and REF SYS open inside the
+plugin window. The tabs along the top go from page to page, and **PADS** goes
+back to the faceplate. **OWN WINDOW** (top right), or a right-click on the
+page's button on the faceplate, opens the page as a separate window instead.
+Resize the plugin from the PADS page; the other pages follow its size.
+
 The plate is fixed-aspect (64 × 44 cells) and scales as one unit. Drag the
 gripper in the bottom-right corner to resize; the layout is never reflowed.
 The faceplate is MPC3000 cream with MPC60 charcoal control panels, brass
@@ -79,7 +85,7 @@ accents and a green NAM Matrix LCD.
 | **NAM Matrix page** | Seven destination slots with per-destination amounts and per-pad edit |
 | **16 Velocity Pads** | Current bank's pads, keyboard labels, MIDI 36–51, memory badge |
 | **Sample Pool** | Per-bank load count, LOAD and CLEAR |
-| **REF SYS ↗** | The master's reference system window (Room, Stage, Wall Bass, Mix; see section 12) |
+| **REF SYS** | The master's reference system window (Room, Stage, Wall Bass, Mix; see section 12) |
 
 ### Mouse and keyboard
 
@@ -96,7 +102,8 @@ accents and a green NAM Matrix LCD.
   `1 2 3 4`. Hold nothing else; modifiers are reserved.
 - **Knobs** — drag vertically; hold `Shift` for fine adjustment. Use the mouse
   wheel for small steps. Double-click resets to the default.
-- **Destination / Engine flips** — click to step through the choices.
+- **Destination** — click to see every target and pick one. **Engine** — click to
+  switch. On both, the mouse wheel steps forward and back, and shift-click steps back.
 - **TRIM / WARP / ENV chips** — choose the waveform editor page. ENV shows the
   selected pad's ADSR curve.
 - **NAM chip** — left-click opens/closes the NAM Matrix page; right-click toggles
@@ -198,7 +205,7 @@ shipped parameter).
 - All-notes-off / all-sound-off releases active voices.
 - With **16 LEVELS** on, notes 36–51 play the source pad at 16 levels (see §10).
 - The internal sequencer is CLASSIC SEQ (§10). The SEQ chip still opens the
-  NAM Matrix page; the **SEQUENCE ↗** chip opens the sequencer.
+  NAM Matrix page; the **SEQUENCE** chip opens the sequencer.
 
 ---
 
@@ -331,7 +338,7 @@ STR  FRM  PCH  PIT  CUT  DRV  DEC
   PUNCH / AMOUNT knobs edit the selected pad's own stored settings. The page
   header shows `PAD EDIT` in pink; click a pad to switch which pad is being
   edited.
-- **Left-click the NAM chip again** to return to the waveform editor. The
+- **Left-click the NAM chip again** to return to the page you came from (TRIM, WARP or ENV). The
   destination and amount knobs keep working in either view.
 
 **LOAD .NAM** opens the chooser. You can also **drag a `.nam` file onto the NAM
@@ -363,7 +370,8 @@ ship with Ableton Live. Only notes on (or near) a grid step are swung, so
 flams and fills keep their timing. Note-offs move with their notes.
 
 **GROOVE page** — right-click the SWING knob (right-click it again, or click
-TRIM / WARP / ENV / NAM, to leave). Click a cell to change it; drag up/down on
+TRIM / WARP / ENV / NAM, to leave). Click a cell to see its modes and pick one, or turn the mouse wheel
+over it; cells with only ON and OFF switch with one click. Drag up/down on
 SWING and ACCENT.
 
 | Cell | Function |
@@ -381,7 +389,7 @@ SWING and ACCENT.
 **Per-pad groove** — in PAD EDIT (right-click the NAM chip) the right side of
 the screen shows PAD GROOVE:
 
-- **SWING**: click to cycle FOLLOW (global) → OWN → OFF (straight); drag to
+- **SWING**: click to pick FOLLOW (global), OFF (straight) or OWN; drag to
   set the pad's own %. The SWING knob also sets it while PAD EDIT is on.
 - **NUDGE**: drag to move the pad ±12 ticks (96 PPQ). Moving earlier needs EARLY.
 - **96 PPQ**: FOLLOW / ON / OFF for this pad.
@@ -415,10 +423,10 @@ Matrix page (§8). Projects from v1.1.x still load.
 ## 10. CLASSIC SEQ (v1.5.0)
 
 An MPC-style sequencer with the old split between **programs** (the sounds)
-and **sequences** (the notes), in three windows of their own. Open them from
-the chips under the screen: **SEQUENCE ↗**, **SWING ↗**, **PROGRAM ↗**. The
-windows can sit on a second screen; they remember their place and reopen with
-the project.
+and **sequences** (the notes), on three pages. Open them from the chips under
+the screen: **SEQ**, **SWING**, **PROGRAM**. Each can also be its own window (§3),
+for example on a second screen; those remember their place and reopen with the
+project.
 
 ### Programs and sequences
 
@@ -548,10 +556,10 @@ Live 12 saves some files in a new binary format (about half of Live's own
 .agr grooves). MPC 3060 cannot read those yet and says so; resave from an
 older Live or use another file.
 
-### 11.2 The LIBRARY window
+### 11.2 The LIBRARY page
 
-Open it with the **LIBRARY ↗** chip under the pool, or from any pop-out
-window.
+Open it with the **LIBRARY** chip under the pool, or from the tabs and
+buttons of any other page.
 
 - **Sources (left):** Ableton (Core Library, User Library, Packs — found
   automatically), your **folders** (+ FOLDER) and **disk images** (+ DISK, or
@@ -595,7 +603,7 @@ characters; rename in the PROGRAM window.
 
 ## 12. REF SYS: the reference system (v1.7.0)
 
-**REF SYS ↗** (under LIBRARY ↗) opens a small window that plays the whole
+**REF SYS** (under LIBRARY) opens a small panel. It plays the whole
 MPC 3060 mix on an **ultra-high-end hi-fi rig
 in a listening room**: tall full-range towers near the front wall, high-power
 monoblocks behind a very linear preamp, low-loss cabling. It is the same house

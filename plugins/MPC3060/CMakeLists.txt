@@ -79,7 +79,7 @@ juce_add_plugin(MPC3060
     PLUGIN_CODE M306
     FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "MPC 3060"
-    VERSION 1.9.0
+    VERSION 1.10.0
     DESCRIPTION "Hybrid drum sampler - 12-bit AD7548 converter, variable DAC clock, elastic warp, NAM matrix page"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
