@@ -79,7 +79,7 @@ juce_add_plugin(MPC3060
     PLUGIN_CODE M306
     FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "MPC 3060"
-    VERSION 1.8.0
+    VERSION 1.9.0
     DESCRIPTION "Hybrid drum sampler - 12-bit AD7548 converter, variable DAC clock, elastic warp, NAM matrix page"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
@@ -279,4 +279,11 @@ if(WIN32 AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Tests/MPC3060UiHost.cpp")
     target_include_directories(MPC3060UiHost PRIVATE $<TARGET_PROPERTY:MPC3060,INCLUDE_DIRECTORIES>)
     target_compile_definitions(MPC3060UiHost PRIVATE $<TARGET_PROPERTY:MPC3060,COMPILE_DEFINITIONS>)
     target_link_libraries(MPC3060UiHost PRIVATE MPC3060)
+endif()
+
+# Fine velocity in the VST3 (Source/midi2).
+include("${CMAKE_CURRENT_SOURCE_DIR}/Source/midi2/Midi2.cmake")
+notedetail_enable(MPC3060 VELOCITY_ONLY)
+if(TARGET MPC3060Tests AND WIN32)
+    notedetail_add_test(MPC3060Vst3NoteTest)
 endif()

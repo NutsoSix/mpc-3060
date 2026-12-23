@@ -196,6 +196,7 @@ void MPC3060AudioProcessor::recordHit (double ppq, int programPad, float velocit
     r.tick = tick;
     r.pad = programPad;
     r.vel = juce::jlimit (1, 127, (int) std::lround (velocity * 127.0f));
+    r.velFine = notedetail::isSevenBit (velocity) ? 0.0f : velocity * 127.0f;
     r.on = on;
     r.varType = varType;
     r.varValue = varValue;
@@ -563,6 +564,7 @@ void MPC3060AudioProcessor::drainRecorded()
             e.tick = n.tick;
             e.pad = n.pad;
             e.vel = n.vel;
+            e.velFine = n.velFine;
             e.varType = n.varType;
             e.varValue = n.varValue;
             tr.events.push_back (e);

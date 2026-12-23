@@ -1,5 +1,13 @@
 # Changelog - MPC 3060
 
+## 1.9.0 - 2026-12-23: finer velocity
+
+- **Velocity finer than 127 steps.** When the DAW sends it (MIDI 2.0 keyboards,
+  VST3 hosts with high-resolution velocity, or MIDI CC 88), the pads play it as
+  it is, and the sequencer records and keeps it. Changing a note's velocity by
+  hand sets a plain 1-127 value again. MIDI file export stays 1-127.
+- Ordinary MIDI and existing sessions play as before.
+
 ## 1.8.0 - 2026-12-23: FORMANT and the pad controls work
 
 - **Fixed:** on a captured pad (**M** badge: Alt-click, or any pad opened in PAD
