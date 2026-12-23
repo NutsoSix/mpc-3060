@@ -74,12 +74,12 @@ endif()
 # PLUGIN DEFINITION
 # ============================================
 juce_add_plugin(MPC3060
-    COMPANY_NAME "Noizefield"
+    COMPANY_NAME "NutsoSix"
     PLUGIN_MANUFACTURER_CODE Nfld
     PLUGIN_CODE M306
     FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "MPC 3060"
-    VERSION 1.7.0
+    VERSION 1.7.1
     DESCRIPTION "Hybrid drum sampler - 12-bit AD7548 converter, variable DAC clock, elastic warp, NAM matrix page"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE

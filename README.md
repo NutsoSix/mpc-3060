@@ -16,7 +16,7 @@ SECTOR-9 disk sampler engine.
 
 ## Download
 
-Get **MPC3060-1.7.0-Windows-Setup.exe** from the
+Get **MPC3060-1.7.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/mpc-3060/releases/latest).
 It installs the VST3 instrument, the standalone app and the manuals. The full
 source is on the same page.

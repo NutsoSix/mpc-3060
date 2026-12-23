@@ -1,5 +1,11 @@
 # Changelog - MPC 3060
 
+## 1.7.1 - 2026-12-22: NutsoSix
+
+- **Publisher is now NutsoSix** (was Noizefield) in the plugin, the installer
+  and the manual. Plugin IDs are unchanged, so sets and automation keep
+  working, and an upgrade installs over 1.7.0 in place. No sound changes.
+
 ## 1.7.0 - 2026-12-21: REF SYS
 
 - **REFERENCE SYSTEM on the master.** The new **REF SYS ↗** chip (under
