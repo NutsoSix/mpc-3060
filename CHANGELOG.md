@@ -1,5 +1,13 @@
 # Changelog - MPC 3060
 
+## 1.11.1 - 2026-12-24: more Kurzweil discs open
+
+- **Fixed: some Kurzweil CDs gave an error when mounted.** Two more layouts are read, as
+  .iso and as raw .bin: hard-disk images, where the Kurzweil disk is inside a partition,
+  and ordinary computer CDs with .KRZ / .K25 / .K26 banks as files.
+- Programs that use sounds from another bank on the disc are still left out. Their samples
+  can be loaded.
+
 ## 1.11.0 - 2026-12-24: Anvil's sound controls on the pads
 
 - **New: the ANVIL page.** The sound controls of the Anvil drum synth, on every pad:
