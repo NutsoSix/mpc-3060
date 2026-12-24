@@ -1,5 +1,14 @@
 # Changelog - MPC 3060
 
+## 1.11.2 - 2026-12-24: black pages fixed, more Kurzweil programs
+
+- **Fixed: the REF SYS page could turn into a black box inside a DAW.** They are now
+  drawn the way their own windows always were.
+- **New: Kurzweil programs that play sounds from other banks on the disc.** They are
+  matched through the disc's own load lists (.MAC files), as on a K2000 / K2500.
+- Programs in a bank that no load list names are still left out, and so are the
+  K2000's built-in (ROM) sounds.
+
 ## 1.11.1 - 2026-12-24: more Kurzweil discs open
 
 - **Fixed: some Kurzweil CDs gave an error when mounted.** Two more layouts are read, as

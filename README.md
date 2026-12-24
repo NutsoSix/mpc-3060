@@ -16,13 +16,22 @@ SECTOR-9 disk sampler engine.
 
 ## Download
 
-Get **MPC3060-1.11.1-Windows-Setup.exe** from the
+Get **MPC3060-1.11.2-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/mpc-3060/releases/latest).
 It installs the VST3 instrument, the standalone app and the manuals. The full
 source is on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime, which
 comes with current Windows.
+
+## New in 1.11.2: black pages fixed, more Kurzweil programs
+
+- **Fixed: the REF SYS page could turn into a black box inside a DAW.** They are now
+  drawn the way their own windows always were.
+- **New: Kurzweil programs that play sounds from other banks on the disc.** They are
+  matched through the disc's own load lists (.MAC files), as on a K2000 / K2500.
+- Programs in a bank that no load list names are still left out, and so are the
+  K2000's built-in (ROM) sounds.
 
 ## New in 1.11.1: more Kurzweil discs open
 
