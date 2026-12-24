@@ -250,17 +250,6 @@
   text-shadow: 0 0 .25rem rgba(255, 61, 184, .55);
 }
 
-/* ---- neon signal-flow graphic on the centre screen ------------------------- */
-
-#ctl-flow {
-  border-radius: 3px;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 25' preserveAspectRatio='none'><defs><filter id='g' x='-20%25' y='-50%25' width='140%25' height='200%25'><feGaussianBlur stdDeviation='1.1'/></filter></defs><g fill='none' stroke-width='.9'><g stroke='%232BE4FF'><path d='M6 3 C70 3 120 12.5 196 12.5'/><path d='M6 8 C70 8 120 12.5 196 12.5'/><path d='M6 12.5 L196 12.5'/><path d='M6 17 C70 17 120 12.5 196 12.5'/><path d='M6 22 C70 22 120 12.5 196 12.5'/></g><g stroke='%23FF3DB8'><path d='M394 3 C330 3 280 12.5 204 12.5'/><path d='M394 8 C330 8 280 12.5 204 12.5'/><path d='M394 12.5 L204 12.5'/><path d='M394 17 C330 17 280 12.5 204 12.5'/><path d='M394 22 C330 22 280 12.5 204 12.5'/></g><g filter='url(%23g)' stroke-width='2.2' opacity='.55'><path stroke='%232BE4FF' d='M6 12.5 L196 12.5'/><path stroke='%23FF3DB8' d='M394 12.5 L204 12.5'/></g></g><circle cx='200' cy='12.5' r='3' fill='%23FFFFFF'/><circle cx='200' cy='12.5' r='6' fill='%23FFFFFF' opacity='.18'/></svg>") center / 100% 100% no-repeat,
-    linear-gradient(180deg, #06080C, #090B10);
-  border: 1px solid #1C2028;
-  box-shadow: inset 0 0 .6rem rgba(0, 0, 0, .9);
-}
-
 /* ---- knobs: black dials, neon value rings ---------------------------------- */
 
 .apc-knob {
@@ -827,3 +816,67 @@
 .mode-menu-item.is-focus { border-color: var(--rule-2); background: rgba(255, 255, 255, .08); }
 .mode-menu-item.is-on { background: rgba(255, 178, 62, .16); color: var(--accent); }
 .mode-menu-item.is-on::after { content: "●"; float: right; }
+
+/* ---- the main page (1.12): smaller knobs, a taller wave, the disk list ------- */
+
+/* the value under each knob */
+.apc-knob:not(#ctl-matrix_amount) { display: block; padding: 0; }
+.apc-knob:not(#ctl-matrix_amount) .apc-knob-dial { position: absolute; left: 50%; margin-left: -1.75rem; top: 0; width: 3.5rem; height: 3.5rem; }
+.apc-knob:not(#ctl-matrix_amount) .apc-ctl-label { position: absolute; left: -.25rem; right: -.25rem; top: 3.6875rem; text-align: center; font-size: .4375rem; letter-spacing: .04em; }
+.apc-knob:not(#ctl-matrix_amount) .apc-knob-value { top: 4.4375rem; opacity: 1; padding: 0; background: none; font-size: .4375rem; letter-spacing: 0; text-shadow: none; color: #DDE3E8; }
+#ctl-matrix_amount .apc-knob-value { opacity: 1; padding: .0625rem .25rem; border-radius: 2px; background: rgba(10, 11, 14, .82); font-size: .5rem; }
+#ctl-wave-hint { overflow: hidden; }
+.disk-chip, #ctl-pool-load, #ctl-pool-clear { white-space: nowrap; overflow: hidden; }
+.disk-chip:disabled { opacity: .4; cursor: default; }
+#disk-hint { font-size: .375rem; }
+
+.disk-find {
+  padding: 0 .5rem;
+  font: 600 .5625rem var(--font-ui);
+  color: #BFF6FF;
+  background: #070A0E;
+  border: 1px solid #262B33;
+  border-radius: 3px;
+  outline: none;
+}
+.disk-find:focus { border-color: var(--cyan); }
+.disk-find::placeholder { color: #6B747D; }
+
+.disk-list {
+  display: block !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #070A0E;
+  border: 1px solid #262B33;
+  border-radius: 3px;
+  outline: none;
+  user-select: none;
+  scrollbar-color: #4A5058 #0B0D11;
+}
+.disk-list:focus { border-color: #3C6470; }
+.disk-row {
+  display: flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 .5rem;
+  gap: .5rem;
+  font: 600 .5625rem var(--font-ui);
+  color: #BFEFFF;
+  cursor: pointer;
+}
+.disk-row:hover { background: #141B22; }
+.disk-row.is-on { color: #04161A; background: var(--cyan); }
+.disk-row.is-disk, .disk-row.is-program { color: #FFD08A; }
+.disk-row.is-program.is-on { color: #241500; background: var(--accent); }
+.disk-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.disk-info { opacity: .75; white-space: nowrap; }
+.disk-group {
+  position: sticky; top: 0;
+  padding: .2rem .5rem;
+  font: 700 .4375rem var(--font-ui);
+  letter-spacing: .1em;
+  color: #98A1AA;
+  background: #12161C;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.disk-note { padding: .75rem .5rem; font: 600 .5rem/1.6 var(--font-ui); color: #98A1AA; }

@@ -125,8 +125,10 @@ LibraryState::~LibraryState()
 
 juce::File LibraryState::folder()
 {
-    auto f = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-                 .getChildFile ("MPC3060").getChildFile ("Library");
+    // MPC3060_TEST_DATA: the page test's own folder, so it never touches the user's library.
+    const auto test = juce::SystemStats::getEnvironmentVariable ("MPC3060_TEST_DATA", {});
+    auto f = (juce::File::isAbsolutePath (test) ? juce::File (test)
+                 : juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("MPC3060")).getChildFile ("Library");
     f.createDirectory();
     return f;
 }

@@ -49,6 +49,7 @@ private:
     void setUiScaleAndSize (double scale);
     void chooseSampleForPad (int pad);
     void chooseNamModel();
+    void chooseDisk (juce::WebBrowserComponent::NativeFunctionCompletion complete);   // answers the path, "" if cancelled
     void showImportError (const juce::String& message);
     std::optional<juce::WebBrowserComponent::Resource> getResource (const juce::String& url);
     static juce::WebBrowserComponent::Resource makeResource (const char* data, int size,
@@ -96,6 +97,7 @@ private:
     std::unique_ptr<nativepopups::OwnedFileChooser> fileChooser;
     juce::File lastSampleDir;
     bool fileChooserOpen = false;
+    juce::File lastDiskDir;
     bool dragInProgress = false;
 
     int gripStartW = 0;

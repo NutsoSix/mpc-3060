@@ -1,6 +1,6 @@
 # MPC 3060 — User Manual
 
-Version 1.11.2 · Windows VST3 + Standalone · Built with Audio Plugin
+Version 1.12.0 · Windows VST3 + Standalone · Built with Audio Plugin
 Coder (APC)
 
 MPC 3060 is a vintage-style drum sampler: 16 pads × 4 banks, a switchable
@@ -56,7 +56,7 @@ resource files to keep together.
    attached to that pad.
 4. Use the converter and filter controls to colour the kit. The LCD shows the
    active engine, clock and bank.
-5. Press the **NAM** chip to open the NAM Matrix page. Click a destination slot
+5. Press **▶ NAM MATRIX** to open the NAM Matrix page. Click a destination slot
    and drag its bar to set the amount; each destination keeps its own value.
 
 ---
@@ -80,12 +80,23 @@ accents and a green NAM Matrix LCD.
 | **AD7548 Converter & DAC** | Engine mode, DAC sample-clock fader, drive, companding and jitter |
 | **2-pole LPF** | Cutoff and resonance after the converter |
 | **Elastic / Pitch / Envelope** | Global tune, decay, stretch, formant and punch |
-| **NAM Matrix** | Matrix destination, amount, model load/clear |
+| **NAM / NAM Matrix** | LOAD .NAM, BYPASS, matrix destination and amount |
 | **Elastic Warp Editor** | Waveform, TRIM/WARP/ENV modes, warp pins, per-pad load |
 | **NAM Matrix page** | Seven destination slots with per-destination amounts and per-pad edit |
 | **16 Velocity Pads** | Current bank's pads, keyboard labels, MIDI 36–51, memory badge |
-| **Sample Pool** | Per-bank load count, LOAD and CLEAR |
+| **Sample Pool** | Per-bank load count, LOAD and CLEAR ALL |
+| **Disk list** | Sampler disks: listen and load onto the pads (below) |
 | **REF SYS** | The master's reference system window (Room, Stage, Wall Bass, Mix; see section 12) |
+
+### The disk list (v1.12.0)
+
+**MOUNT DISK** opens a sampler disk image or CD (section 11.3 lists the kinds). The disks
+are the same ones as on the LIBRARY page.
+
+- Click a disk to open it, **◀ DISKS** to go back. Type in FIND to narrow the list.
+- **Click a sample** to hear it. **Double-click** it, press **→ PAD**, or drag it onto a pad to load it.
+- **A program** loads as a kit, from the selected pad on.
+- Arrow keys walk through the list and Enter loads.
 
 ### Mouse and keyboard
 
@@ -106,7 +117,7 @@ accents and a green NAM Matrix LCD.
   switch. On both, the mouse wheel steps forward and back, and shift-click steps back.
 - **TRIM / WARP / ENV chips** — choose the waveform editor page. ENV shows the
   selected pad's ADSR curve.
-- **NAM chip** — left-click opens/closes the NAM Matrix page; right-click toggles
+- **▶ NAM MATRIX** — left-click opens/closes the NAM Matrix page; right-click toggles
   per-pad edit so the page and its knobs edit the selected pad instead of the
   global rig.
 
@@ -322,7 +333,7 @@ characters at once. Alt-click a pad to capture; Shift-right-click to clear.
 
 ### The NAM Matrix page
 
-Press the **NAM** chip to replace the waveform with the
+Press **▶ NAM MATRIX** to replace the waveform with the
 matrix page. The page shows the seven destinations as vertical bipolar slots:
 
 ```
@@ -333,7 +344,7 @@ STR  FRM  PCH  PIT  CUT  DRV  DEC
   knob follow it, and the slot's remembered amount is restored.
 - **Drag inside the page** to set the selected slot's amount from −100 % to
   +100 %. The amount is remembered per destination.
-- **Right-click the NAM chip** to toggle **PAD EDIT**. While PAD EDIT is on, the
+- **Right-click NAM MATRIX** to toggle **PAD EDIT**. While PAD EDIT is on, the
   matrix page, the DESTINATION flip and the TUNE / DECAY / STRETCH / FORMANT /
   PUNCH / AMOUNT knobs edit the selected pad's own stored settings. The page
   header shows `PAD EDIT` in pink; click a pad to switch which pad is being

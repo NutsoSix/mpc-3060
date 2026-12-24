@@ -660,6 +660,18 @@
 
   /* ------------------------------------------------------------- snapshots -- */
 
+  /* Messages keep their order, so a snapshot asked for after a click knows about it.
+     One asked for before the click still has the old pad and bank: keep ours. */
+  function pollSnapshot(then) {
+    var picks = state.picks || 0;
+    invoke("getSnapshot").then(function (snap) {
+      if (!snap) return;
+      if (picks !== (state.picks || 0)) { snap.bank = state.bank; snap.selectedPad = state.selectedPad; }
+      applySnapshot(snap);
+      if (then) then();
+    });
+  }
+
   function applySnapshot(snap) {
     state.snapshot = snap;
 
@@ -687,6 +699,14 @@
     setText("ctl-lcd-bank", "P" + ((snap.program || 0) + 1) + " · BANK " + String.fromCharCode(65 + state.bank) +
                             " · " + loaded + " SAMPLES" +
                             (snap.seqRunning ? " · SEQ " + pad2(snap.seqNumber || 1) + (snap.recMode ? " REC" : "") : ""));
+
+    // Samples load in the background: show the wave when the selected pad's sample changes.
+    var shown = snap.padState || {}, slot = [snap.program, state.bank, state.selectedPad].join();
+    var sample = [!!(snap.padLoaded || [])[state.selectedPad], shown.sampleRef, shown.name].join();
+    var changed = state.sampleSlot === slot && state.sampleShown !== sample;
+    state.sampleSlot = slot;
+    state.sampleShown = sample;
+    if (changed) loadPadDetail();
 
     updatePads(snap);
     updateLcdPad(snap);
@@ -770,7 +790,7 @@
 
     chip.classList.toggle("is-on", state.matrixOpen);
     chip.classList.toggle("is-armed", state.padEdit);
-    chip.textContent = state.matrixOpen ? "■ NAM" : "▶ NAM";
+    chip.textContent = state.matrixOpen ? "■ NAM MATRIX" : "▶ NAM MATRIX";
     chip.title = "NAM Matrix page. Click to open, right-click for per-pad edit.";
   }
 
@@ -806,6 +826,7 @@
     }
 
     if (!snap.namError) node.removeAttribute("title");
+    el("ctl-nam-bypass").classList.toggle("is-on", status === "bypassed");
 
     if (node.textContent !== text) node.textContent = text;
   }
@@ -2363,6 +2384,7 @@
         node.addEventListener("drop", function (e) {
           e.preventDefault();
           node.classList.remove("is-drop");
+          if (disks.drag) { selectPad(index, false, 0); diskLoad(disks.drag, index); return; }
           importDropped(index, e.dataTransfer && e.dataTransfer.files);
         });
 
@@ -2396,11 +2418,12 @@
 
     if (state.snapshot) updateLcdPad(state.snapshot);
 
+    state.picks = (state.picks || 0) + 1;
     invoke("setSelectedPad", index);
 
     if (trigger) invoke("triggerPad", index, velocity);
 
-    if (changed) loadPadDetail();
+    if (changed) { loadPadDetail(); diskPaint(); }
 
     refreshMatrix();
     if (state.matrixOpen) drawWave();
@@ -2641,6 +2664,7 @@
     ["a", "b", "c", "d"].forEach(function (letter, index) {
       on("ctl-bank-" + letter, function () {
         state.bank = index;
+        state.picks = (state.picks || 0) + 1;
         invoke("setBank", index);
         updateBankChips();
         loadPadDetail();
@@ -2758,7 +2782,7 @@
     } else if (state.matrixOpen) {
       setText("ctl-wave-hint", state.padEdit
         ? "PAD EDIT · KNOBS + DRAG EDIT PAD · GROOVE: CLICK / WHEEL = MODE · DRAG = AMOUNT"
-        : "NAM MATRIX · CLICK SLOT · DRAG = AMOUNT · RIGHT-CLICK NAM = PAD EDIT");
+        : "NAM MATRIX · CLICK SLOT · DRAG = AMOUNT · RIGHT-CLICK NAM MATRIX = PAD EDIT");
     } else {
       setText("ctl-wave-hint", state.mode === "trim"
         ? "DRAG TRIM EDGES · ALT-CLICK PAD = MEMORY · SHIFT-RIGHT = CLEAR MEM"
@@ -2785,10 +2809,182 @@
     if (node) node.addEventListener("click", function (e) { e.preventDefault(); handler(e); });
   }
 
+  /* ------------------------------------------------------------ disk list --
+     The sampler disks of the LIBRARY page (its "lib..." commands), on the main
+     page: click = listen, double-click or drag onto a pad = load. */
+
+  var disks = { sources: [], id: "", rows: [], sel: "", filter: "", drag: null, busy: false, asked: 0, shown: "" };
+
+  function lib(cmd, args) { return invoke("seq", "lib" + cmd, args || {}); }
+
+  function diskNode(tag, id, cls, at, text) {
+    var n = document.createElement(tag);
+    if (tag === "button") n.type = "button";
+    n.id = id; n.className = "apc-cell " + cls;
+    n.style.left = at[0] + "rem"; n.style.top = at[1] + "rem"; n.style.width = at[2] + "rem"; n.style.height = at[3] + "rem";
+    if (text) n.textContent = text;
+    document.querySelector(".apc-plate").appendChild(n);
+    return n;
+  }
+
+  function buildDisks() {
+    var mount = diskNode("button", "disk-mount", "apc-chip disk-chip", [14.875, 24.875, 6.5, 1.5], "MOUNT DISK");
+    mount.title = "Mount a sampler disk image or CD. It also appears on the LIBRARY page.";
+    var pad = diskNode("button", "disk-topad", "apc-chip disk-chip", [21.625, 24.875, 6.625, 1.5], "→ PAD 01");
+    pad.title = "Load the chosen sound onto the selected pad, or the chosen program as a kit from that pad on";
+    var back = diskNode("button", "disk-back", "apc-chip disk-chip", [1.5, 26.625, 5.25, 1.375], "◀ DISKS");
+    var find = diskNode("input", "disk-find", "disk-find", [7, 26.625, 21.25, 1.375]);
+    find.type = "text"; find.spellcheck = false;
+    var list = diskNode("div", "disk-list", "disk-list", [1.5, 28.25, 26.75, 9.25]);
+    list.tabIndex = 0;
+
+    on("disk-mount", function () {
+      invoke("chooseDisk").then(function (path) {
+        if (!path) return;
+        toast("READING THE DISK …");
+        lib("AddDisk", { path: path }).then(function (r) {
+          if (r && r.ok) { diskOpen(r.id); diskState(); } else toast(((r && r.error) || "COULD NOT MOUNT IT").toUpperCase());
+        });
+      });
+    });
+    on("disk-topad", function () { var row = diskRow(); if (row) diskLoad(row, state.selectedPad); });
+    on("disk-back", function () { diskOpen(""); });
+    find.addEventListener("input", function () { disks.filter = find.value; diskRows(); });
+    find.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { find.value = disks.filter = ""; diskRows(); find.blur(); }
+      if (e.key === "Enter") find.blur();
+      e.stopPropagation();
+    });
+    list.addEventListener("keydown", function (e) {
+      var rows = diskVisible(), at = rows.findIndex(function (x) { return x.id === disks.sel; });
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        var next = rows[clamp(at + (e.key === "ArrowDown" ? 1 : -1), 0, rows.length - 1)];
+        if (next) diskPick(next);
+      } else if (e.key === "Enter") { var row = diskRow(); if (row && row.kind === "disk") diskOpen(row.id); else if (row) diskLoad(row, state.selectedPad); }
+      else if (e.key === "Backspace") diskOpen("");
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    diskState();
+    window.setInterval(function () { if (!document.hidden) diskState(); }, 1500);
+  }
+
+  function diskState() {
+    lib("State").then(function (r) {
+      if (!r || !r.ok) { diskRows(); return; }
+      disks.sources = (r.sources || []).filter(function (s) { return s.kind === "disk"; });
+      if (disks.id && !disks.sources.some(function (s) { return s.id === disks.id; })) disks.id = "";
+      if (!disks.id) diskRows(); else if (disks.busy) diskOpen(disks.id);
+    });
+  }
+
+  function diskOpen(id) {
+    if (id !== disks.id) { disks.sel = ""; disks.filter = ""; el("disk-find").value = ""; }
+    disks.id = id; disks.busy = false; disks.rows = [];
+    if (!id) { diskRows(); return; }
+    var ticket = ++disks.asked;
+    lib("List", { source: id }).then(function (r) {
+      if (ticket !== disks.asked || disks.id !== id) return;
+      if (!r || !r.ok) { toast(((r && r.error) || "COULD NOT OPEN IT").toUpperCase()); disks.id = ""; diskRows(); return; }
+      if (r.mounting) {
+        if (r.disk && r.disk.error && !r.disk.busy) { toast(String(r.disk.error).toUpperCase()); disks.id = ""; } else disks.busy = true;
+        diskRows();
+        return;
+      }
+      disks.rows = (r.programs || []).map(function (p) { return { kind: "program", id: "p" + p.id, key: p.id, name: p.name, folder: p.folder, info: p.zones + "Z" }; })
+        .concat((r.samples || []).map(function (s) { return { kind: "sample", id: "s" + s.id, key: s.id, name: s.name, folder: s.folder, info: (s.stereo ? "ST " : "") + (s.rate / 1000).toFixed(1) + "k" }; }));
+      diskRows();
+    });
+  }
+
+  function diskVisible() {
+    var all = disks.id ? disks.rows : disks.sources.map(function (s) {
+      var d = s.disk || {};
+      return { kind: "disk", id: s.id, name: s.name, info: !s.exists ? "NOT FOUND" : d.busy ? "READING …" : d.mounted ? d.programs + "P " + d.samples + "S" : d.error ? "ERROR" : "" };
+    });
+    var words = disks.filter.toLowerCase().split(" ").filter(Boolean);
+    return all.filter(function (x) { var n = x.name.toLowerCase(); return words.every(function (w) { return n.indexOf(w) !== -1; }); });
+  }
+
+  function diskRow() { return diskVisible().filter(function (x) { return x.id === disks.sel; })[0]; }
+
+  function diskRows() {
+    var rows = diskVisible(), list = el("disk-list"), key = JSON.stringify([disks.id, disks.busy, disks.filter, rows.map(function (x) { return [x.id, x.name, x.info]; })]);
+    if (!list) return;
+    if (key === disks.shown) { diskPaint(); return; }       // nothing new: keep the place in the list
+    disks.shown = key;
+    var box = document.createDocumentFragment(), group = null;
+    rows.slice(0, 400).forEach(function (row) {
+      if (row.kind !== "disk" && row.kind + row.folder !== group) {
+        group = row.kind + row.folder;
+        var head = document.createElement("div");
+        head.className = "disk-group";
+        head.textContent = (row.kind === "program" ? "PROGRAMS" : "SAMPLES") + (row.folder ? " · " + row.folder.toUpperCase() : "");
+        box.appendChild(head);
+      }
+      var n = document.createElement("div"), name = document.createElement("span"), info = document.createElement("span");
+      n.className = "disk-row is-" + row.kind; n.row = row; n.title = row.name;
+      name.className = "disk-name"; name.textContent = row.name; info.className = "disk-info"; info.textContent = row.info;
+      n.appendChild(name); n.appendChild(info);
+      n.addEventListener("click", function () { if (row.kind === "disk") diskOpen(row.id); else diskPick(row); });
+      n.addEventListener("dblclick", function () { if (row.kind !== "disk") diskLoad(row, state.selectedPad); });
+      if (row.kind !== "disk") {
+        n.draggable = true;
+        n.addEventListener("dragstart", function (e) {
+          disks.sel = row.id; disks.drag = row; diskPaint();
+          e.dataTransfer.setData("text/plain", row.name);
+          e.dataTransfer.effectAllowed = "copy";
+        });
+        n.addEventListener("dragend", function () { disks.drag = null; });
+      }
+      box.appendChild(n);
+    });
+    if (!rows.length || rows.length > 400) {
+      var note = document.createElement("div");
+      note.className = "disk-note";
+      note.textContent = rows.length ? (rows.length - 400) + " MORE · TYPE ABOVE TO FIND THEM" : disks.busy ? "READING THE DISK …"
+        : disks.filter ? "NOTHING CALLED “" + disks.filter.toUpperCase() + "”" : disks.id ? "NO SOUNDS ON THIS DISK" : "NO DISKS YET · MOUNT DISK OPENS .ISO .BIN .IMG .HFE";
+      box.appendChild(note);
+    }
+    list.textContent = "";
+    list.appendChild(box);
+    diskPaint();
+  }
+
+  function diskPaint() {
+    if (!el("disk-topad")) return;
+    document.querySelectorAll(".disk-row").forEach(function (n) { n.classList.toggle("is-on", n.row.id === disks.sel); });
+    var row = diskRow(), open = disks.sources.filter(function (s) { return s.id === disks.id; })[0];
+    setText("disk-topad", (row && row.kind === "program" ? "→ KIT " : "→ PAD ") + pad2(state.selectedPad + 1));
+    el("disk-topad").disabled = !row || row.kind === "disk";
+    el("disk-back").disabled = !disks.id;
+    el("disk-find").placeholder = open ? "FIND ON " + open.name : "FIND A DISK";
+  }
+
+  function diskPick(row) {
+    disks.sel = row.id;
+    diskPaint();
+    var node = document.querySelector(".disk-row.is-on");
+    if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest" });
+    if (row.kind === "sample") lib("Preview", { source: disks.id, sample: row.key }).then(function (r) { if (r && !r.ok) toast(String(r.error).toUpperCase()); });
+  }
+
+  function diskLoad(row, pad) {
+    var args = { source: disks.id, pad: state.bank * 16 + pad };
+    args[row.kind === "program" ? "diskProgram" : "sample"] = row.key;
+    toast("LOADING " + row.name + " …");
+    lib("Load", args).then(function (r) {
+      if (!r || !r.ok) { toast(((r && r.error) || "IT DID NOT LOAD").toUpperCase()); return; }
+      toast(row.name + (row.kind === "program" ? " → KIT FROM PAD " : " → PAD ") + pad2(pad + 1) + (row.kind === "program" && r.loaded ? " · " + r.loaded + " PADS" : ""));
+      loadPadDetail();
+    });
+  }
+
   /* ----------------------------------------------------------------- boot ---- */
 
   function boot() {
     if (window.APC) window.APC.mountKit(document);
+    buildDisks();
 
     Object.keys(PARAMS).forEach(bindKnob);
 
@@ -2843,19 +3039,12 @@
     drawMeter({});
     drawWave();
 
-    invoke("getSnapshot").then(function (snap) {
-      if (snap) {
-        applySnapshot(snap);
-        loadPadDetail();
-      }
-    });
+    pollSnapshot(loadPadDetail);
 
     refreshMatrix();
 
     window.setInterval(function () {
-      invoke("getSnapshot").then(function (snap) {
-        if (snap) applySnapshot(snap);
-      });
+      pollSnapshot();
     }, 180);
   }
 

@@ -221,6 +221,11 @@ MPC3060AudioProcessorEditor::MPC3060AudioProcessorEditor (MPC3060AudioProcessor&
             })
 
         // ---- NAM matrix -------------------------------------------------------
+        .withNativeFunction ("chooseDisk",
+            [this] (const juce::Array<juce::var>&, juce::WebBrowserComponent::NativeFunctionCompletion complete)
+            {
+                chooseDisk (std::move (complete));
+            })
         .withNativeFunction ("loadNamModel",
             [this] (const juce::Array<juce::var>&, juce::WebBrowserComponent::NativeFunctionCompletion complete)
             {
@@ -770,6 +775,34 @@ juce::var MPC3060AudioProcessorEditor::startDragToDaw (const juce::String& kind,
 
     o->setProperty ("ok", started);
     return result;
+}
+
+void MPC3060AudioProcessorEditor::chooseDisk (juce::WebBrowserComponent::NativeFunctionCompletion complete)
+{
+    if (fileChooserOpen)
+    {
+        if (fileChooser != nullptr) fileChooser->bringToFront();
+        complete (juce::String());
+        return;
+    }
+
+    fileChooserOpen = true;
+    fileChooser = std::make_unique<nativepopups::OwnedFileChooser> ("Mount a sampler disk image",
+        lastDiskDir.isDirectory() ? lastDiskDir : juce::File::getSpecialLocation (juce::File::userHomeDirectory),
+        "*.iso;*.bin;*.img;*.ima;*.hfe;*.efe;*.ede;*.eda;*.gkh;*.out;*.s50;*.s55;*.s33;*.w30;*.krz;*");
+
+    fileChooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+        [safeThis = juce::Component::SafePointer<MPC3060AudioProcessorEditor> (this), complete] (const juce::FileChooser& chooser)
+        {
+            if (safeThis == nullptr)
+                return;
+
+            safeThis->fileChooserOpen = false;
+            const auto file = chooser.getResult();
+            if (file.existsAsFile())
+                safeThis->lastDiskDir = file.getParentDirectory();
+            complete (file.existsAsFile() ? file.getFullPathName() : juce::String());
+        });
 }
 
 void MPC3060AudioProcessorEditor::chooseNamModel()

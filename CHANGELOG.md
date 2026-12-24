@@ -1,5 +1,18 @@
 # Changelog - MPC 3060
 
+## 1.12.0 - 2026-12-24: disks on the main page
+
+- **New: a disk list on the main page.** Mount a sampler disk, click a sample to hear it,
+  double-click it or drag it onto a pad to load it. Programs load as a kit. The disks are the
+  same ones as on the LIBRARY page.
+- **More room for the wave and the NAM MATRIX page:** they now use the whole screen.
+- Smaller knobs with their values under them, and all NAM controls together on the right.
+- BYPASS lights up while the NAM model is bypassed.
+- **Fixed: the wave follows the pad's sample.** It could stay empty after a sound was loaded from
+  a disk or the LIBRARY page, until the pad was clicked again.
+- **Fixed: on a busy computer the pad selected before could come back for a moment** after a click
+  on another pad or bank, and the next load went to it.
+
 ## 1.11.2 - 2026-12-24: black pages fixed, more Kurzweil programs
 
 - **Fixed: the REF SYS page could turn into a black box inside a DAW.** They are now

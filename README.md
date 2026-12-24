@@ -16,13 +16,26 @@ SECTOR-9 disk sampler engine.
 
 ## Download
 
-Get **MPC3060-1.11.2-Windows-Setup.exe** from the
+Get **MPC3060-1.12.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/mpc-3060/releases/latest).
 It installs the VST3 instrument, the standalone app and the manuals. The full
 source is on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime, which
 comes with current Windows.
+
+## New in 1.12.0: disks on the main page
+
+- **New: a disk list on the main page.** Mount a sampler disk, click a sample to hear it,
+  double-click it or drag it onto a pad to load it. Programs load as a kit. The disks are the
+  same ones as on the LIBRARY page.
+- **More room for the wave and the NAM MATRIX page:** they now use the whole screen.
+- Smaller knobs with their values under them, and all NAM controls together on the right.
+- BYPASS lights up while the NAM model is bypassed.
+- **Fixed: the wave follows the pad's sample.** It could stay empty after a sound was loaded from
+  a disk or the LIBRARY page, until the pad was clicked again.
+- **Fixed: on a busy computer the pad selected before could come back for a moment** after a click
+  on another pad or bank, and the next load went to it.
 
 ## New in 1.11.2: black pages fixed, more Kurzweil programs
 

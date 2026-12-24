@@ -1237,8 +1237,9 @@ void MPC3060AudioProcessor::loadNamModelFromFile (const juce::File& file)
 //==============================================================================
 juce::File MPC3060AudioProcessor::getSampleDirectory() const
 {
-    auto dir = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-                   .getChildFile ("MPC3060")
+    const auto test = juce::SystemStats::getEnvironmentVariable ("MPC3060_TEST_DATA", {});   // see LibraryState::folder
+    auto dir = (juce::File::isAbsolutePath (test) ? juce::File (test)
+                   : juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("MPC3060"))
                    .getChildFile ("Samples");
 
     if (! dir.isDirectory())

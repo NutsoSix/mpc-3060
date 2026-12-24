@@ -38,7 +38,7 @@ const native = (name, params) => js(`window.__JUCE__.backend.emitEvent('__juce__
 const count = () => (last.match(/\[dialog/g) || []).length;
 
 await until(() => js(`!!window.__JUCE__ && document.readyState === 'complete'`)); await sleep(1500);
-for (const [name, params] of [['loadNamModel', []], ['chooseSampleFile', [0]]]) {
+for (const [name, params] of [['loadNamModel', []], ['chooseDisk', []], ['chooseSampleFile', [0]]]) {
   await native(name, params);
   check(await until(() => /\[dialog [^\]]*owner=host\]/.test(last)), `${name}: the file window belongs to the DAW window`);
   check(/ front owner=host/.test(last) && await js('1+1') === 2, `${name}: in front, and the page still answers`);

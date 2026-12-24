@@ -529,17 +529,6 @@ body {
   text-shadow: 0 0 .25rem rgba(255, 61, 184, .55);
 }
 
-/* ---- neon signal-flow graphic on the centre screen ------------------------- */
-
-#ctl-flow {
-  border-radius: 3px;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 25' preserveAspectRatio='none'><defs><filter id='g' x='-20%25' y='-50%25' width='140%25' height='200%25'><feGaussianBlur stdDeviation='1.1'/></filter></defs><g fill='none' stroke-width='.9'><g stroke='%232BE4FF'><path d='M6 3 C70 3 120 12.5 196 12.5'/><path d='M6 8 C70 8 120 12.5 196 12.5'/><path d='M6 12.5 L196 12.5'/><path d='M6 17 C70 17 120 12.5 196 12.5'/><path d='M6 22 C70 22 120 12.5 196 12.5'/></g><g stroke='%23FF3DB8'><path d='M394 3 C330 3 280 12.5 204 12.5'/><path d='M394 8 C330 8 280 12.5 204 12.5'/><path d='M394 12.5 L204 12.5'/><path d='M394 17 C330 17 280 12.5 204 12.5'/><path d='M394 22 C330 22 280 12.5 204 12.5'/></g><g filter='url(%23g)' stroke-width='2.2' opacity='.55'><path stroke='%232BE4FF' d='M6 12.5 L196 12.5'/><path stroke='%23FF3DB8' d='M394 12.5 L204 12.5'/></g></g><circle cx='200' cy='12.5' r='3' fill='%23FFFFFF'/><circle cx='200' cy='12.5' r='6' fill='%23FFFFFF' opacity='.18'/></svg>") center / 100% 100% no-repeat,
-    linear-gradient(180deg, #06080C, #090B10);
-  border: 1px solid #1C2028;
-  box-shadow: inset 0 0 .6rem rgba(0, 0, 0, .9);
-}
-
 /* ---- knobs: black dials, neon value rings ---------------------------------- */
 
 .apc-knob {
@@ -1107,18 +1096,82 @@ body {
 .mode-menu-item.is-on { background: rgba(255, 178, 62, .16); color: var(--accent); }
 .mode-menu-item.is-on::after { content: "●"; float: right; }
 
+/* ---- the main page (1.12): smaller knobs, a taller wave, the disk list ------- */
+
+/* the value under each knob */
+.apc-knob:not(#ctl-matrix_amount) { display: block; padding: 0; }
+.apc-knob:not(#ctl-matrix_amount) .apc-knob-dial { position: absolute; left: 50%; margin-left: -1.75rem; top: 0; width: 3.5rem; height: 3.5rem; }
+.apc-knob:not(#ctl-matrix_amount) .apc-ctl-label { position: absolute; left: -.25rem; right: -.25rem; top: 3.6875rem; text-align: center; font-size: .4375rem; letter-spacing: .04em; }
+.apc-knob:not(#ctl-matrix_amount) .apc-knob-value { top: 4.4375rem; opacity: 1; padding: 0; background: none; font-size: .4375rem; letter-spacing: 0; text-shadow: none; color: #DDE3E8; }
+#ctl-matrix_amount .apc-knob-value { opacity: 1; padding: .0625rem .25rem; border-radius: 2px; background: rgba(10, 11, 14, .82); font-size: .5rem; }
+#ctl-wave-hint { overflow: hidden; }
+.disk-chip, #ctl-pool-load, #ctl-pool-clear { white-space: nowrap; overflow: hidden; }
+.disk-chip:disabled { opacity: .4; cursor: default; }
+#disk-hint { font-size: .375rem; }
+
+.disk-find {
+  padding: 0 .5rem;
+  font: 600 .5625rem var(--font-ui);
+  color: #BFF6FF;
+  background: #070A0E;
+  border: 1px solid #262B33;
+  border-radius: 3px;
+  outline: none;
+}
+.disk-find:focus { border-color: var(--cyan); }
+.disk-find::placeholder { color: #6B747D; }
+
+.disk-list {
+  display: block !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #070A0E;
+  border: 1px solid #262B33;
+  border-radius: 3px;
+  outline: none;
+  user-select: none;
+  scrollbar-color: #4A5058 #0B0D11;
+}
+.disk-list:focus { border-color: #3C6470; }
+.disk-row {
+  display: flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 .5rem;
+  gap: .5rem;
+  font: 600 .5625rem var(--font-ui);
+  color: #BFEFFF;
+  cursor: pointer;
+}
+.disk-row:hover { background: #141B22; }
+.disk-row.is-on { color: #04161A; background: var(--cyan); }
+.disk-row.is-disk, .disk-row.is-program { color: #FFD08A; }
+.disk-row.is-program.is-on { color: #241500; background: var(--accent); }
+.disk-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.disk-info { opacity: .75; white-space: nowrap; }
+.disk-group {
+  position: sticky; top: 0;
+  padding: .2rem .5rem;
+  font: 700 .4375rem var(--font-ui);
+  letter-spacing: .1em;
+  color: #98A1AA;
+  background: #12161C;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.disk-note { padding: .75rem .5rem; font: 600 .5rem/1.6 var(--font-ui); color: #98A1AA; }
+
 </style>
 </head>
 <body>
 <div class="apc-plate">
   <div class="apc-cell apc-section" id="sec-header" style="left:0.75rem;top:0.75rem;width:20rem;height:14rem;"><span class="apc-sec-tag">MPC 3060 XL</span></div>
-  <div class="apc-cell apc-section" id="sec-wave" style="left:21.25rem;top:0.75rem;width:41.75rem;height:14rem;"><span class="apc-sec-tag">NAM SCREEN · ELASTIC WARP EDITOR</span></div>
+  <div class="apc-cell apc-section" id="sec-wave" style="left:21.25rem;top:0.75rem;width:41.75rem;height:14rem;"><span class="apc-sec-tag">WAVE · WARP · NAM MATRIX</span></div>
   <div class="apc-cell apc-section" id="sec-converter" style="left:63.5rem;top:0.75rem;width:15.75rem;height:14rem;"><span class="apc-sec-tag">DAC CLOCK · LEVEL</span></div>
   <div class="apc-cell apc-section" id="sec-elastic" style="left:0.75rem;top:15.25rem;width:78.5rem;height:6.5rem;"><span class="apc-sec-tag">PITCH · ENVELOPE · ELASTIC · CONVERTER · FILTER</span></div>
-  <div class="apc-cell apc-section" id="sec-pool" style="left:0.75rem;top:22.25rem;width:28.25rem;height:21rem;"><span class="apc-sec-tag">SAMPLE POOL · CONVERTER · NAM</span></div>
+  <div class="apc-cell apc-section" id="sec-pool" style="left:0.75rem;top:22.25rem;width:28.25rem;height:21rem;"><span class="apc-sec-tag">SAMPLE POOL · DISKS · PAGES</span></div>
   <div class="apc-cell apc-section" id="sec-pads" style="left:29.5rem;top:22.25rem;width:21rem;height:21rem;"><span class="apc-sec-tag">16 PADS · 4 BANKS</span></div>
-  <div class="apc-cell apc-section" id="sec-matrix" style="left:51.25rem;top:22.25rem;width:28rem;height:21rem;"><span class="apc-sec-tag">NAM MATRIX · ENGINE</span></div>
-  <div class="apc-cell apc-well" id="cv-waveform" style="left:22rem;top:4.5rem;width:40.25rem;height:6.5rem;"><canvas id="wave-canvas"></canvas></div>
+  <div class="apc-cell apc-section" id="sec-matrix" style="left:51.25rem;top:22.25rem;width:28rem;height:21rem;"><span class="apc-sec-tag">NAM · NAM MATRIX · ENGINE · CONVERTER</span></div>
+  <div class="apc-cell apc-well" id="cv-waveform" style="left:22rem;top:3.75rem;width:40.25rem;height:10.625rem;"><canvas id="wave-canvas"></canvas></div>
   <div class="apc-cell apc-well" id="cv-meter-master" style="left:68.25rem;top:1.75rem;width:10.25rem;height:12.5rem;"><canvas id="meter-canvas"></canvas></div>
   <div class="apc-cell apc-ctl-label" id="ctl-brand" style="left:1.5rem;top:1.5rem;width:12.5rem;height:2.5rem;">MPC 3060</div>
   <div class="apc-cell apc-ctl-label" id="ctl-brand-xl" style="left:14.25rem;top:1.5rem;width:5.75rem;height:2.5rem;">XL</div>
@@ -1126,45 +1179,44 @@ body {
   <div class="apc-cell apc-screen" id="ctl-lcd-pad" style="left:1.5rem;top:5.5rem;width:18.5rem;height:4.75rem;">PAD 01 · KICK 1</div>
   <div class="apc-cell apc-screen" id="ctl-lcd-engine" style="left:1.5rem;top:10.75rem;width:18.5rem;height:1.75rem;">12-BIT · 40.0 kHz</div>
   <div class="apc-cell apc-screen" id="ctl-lcd-bank" style="left:1.5rem;top:12.75rem;width:18.5rem;height:1.75rem;">BANK A · 0 SAMPLES</div>
-  <div class="apc-cell apc-ctl-label" id="ctl-flow" style="left:22rem;top:1.75rem;width:40.25rem;height:2.5rem;"></div>
-  <div class="apc-cell apc-ctl-label" id="ctl-wave-hint" style="left:22rem;top:11.5rem;width:20rem;height:1rem;">CLICK = PIN · DRAG = STRETCH</div>
-  <button type="button" class="apc-cell apc-chip" id="ctl-trim-chip" style="left:45.75rem;top:11.25rem;width:5rem;height:1.5rem;">TRIM</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-warp-chip" style="left:51rem;top:11.25rem;width:5rem;height:1.5rem;">WARP</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-env-chip" style="left:56.25rem;top:11.25rem;width:5.75rem;height:1.5rem;">ENV</button>
-  <div class="apc-cell apc-screen" id="ctl-wave-info" style="left:22rem;top:13rem;width:23.5rem;height:1.5rem;">TRIM 0–100% · PINS 0</div>
-  <button type="button" class="apc-cell apc-chip" id="ctl-del-pin" style="left:46rem;top:13rem;width:6.5rem;height:1.5rem;">DEL</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-load-wave" style="left:53rem;top:13rem;width:9rem;height:1.5rem;">LOAD</button>
+  <div class="apc-cell apc-ctl-label" id="ctl-wave-hint" style="left:22rem;top:3.0625rem;width:40.25rem;height:0.625rem;">CLICK = PIN · DRAG = STRETCH</div>
+  <button type="button" class="apc-cell apc-chip" id="ctl-trim-chip" style="left:38.75rem;top:1.75rem;width:4.45rem;height:1.25rem;">TRIM</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-warp-chip" style="left:43.45rem;top:1.75rem;width:4.45rem;height:1.25rem;">WARP</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-env-chip" style="left:48.15rem;top:1.75rem;width:4.45rem;height:1.25rem;">ENV</button>
+  <div class="apc-cell apc-screen" id="ctl-wave-info" style="left:22rem;top:1.75rem;width:16.5rem;height:1.25rem;">TRIM 0–100% · PINS 0</div>
+  <button type="button" class="apc-cell apc-chip" id="ctl-del-pin" style="left:52.85rem;top:1.75rem;width:4.45rem;height:1.25rem;">DEL</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-load-wave" style="left:57.55rem;top:1.75rem;width:4.7rem;height:1.25rem;">LOAD</button>
   <div class="apc-cell apc-fader" id="ctl-master_clock" data-param="master_clock" style="left:64.25rem;top:1.75rem;width:3rem;height:11.25rem;"><div class="apc-fader-track"><div class="apc-fader-cap"></div></div><div class="apc-ctl-label">DAC CLOCK</div></div>
   <div class="apc-cell apc-ctl-label" id="ctl-clock-num" style="left:63.75rem;top:13.25rem;width:4rem;height:1rem;">40.0 kHz</div>
-  <div class="apc-cell apc-knob" id="ctl-tuning" data-param="tuning" style="left:2.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">TUNE</div></div>
-  <div class="apc-cell apc-knob" id="ctl-decay" data-param="decay" style="left:9.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">DECAY</div></div>
-  <div class="apc-cell apc-knob" id="ctl-timestretch" data-param="timestretch" style="left:16.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">STRETCH</div></div>
-  <div class="apc-cell apc-knob" id="ctl-formant" data-param="formant" style="left:23.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">FORMANT</div></div>
-  <div class="apc-cell apc-knob" id="ctl-punch" data-param="punch" style="left:30.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">PUNCH</div></div>
-  <div class="apc-cell apc-knob" id="ctl-swing" data-param="swing" style="left:37.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">SWING</div></div>
-  <div class="apc-cell apc-knob" id="ctl-drive" data-param="drive" style="left:44.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">DRIVE</div></div>
-  <div class="apc-cell apc-knob" id="ctl-compand" data-param="compand" style="left:51.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">COMPAND</div></div>
-  <div class="apc-cell apc-knob" id="ctl-dac_jitter" data-param="dac_jitter" style="left:58.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">JITTER</div></div>
-  <div class="apc-cell apc-knob" id="ctl-filter_cutoff" data-param="filter_cutoff" style="left:65.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">CUTOFF</div></div>
-  <div class="apc-cell apc-knob" id="ctl-resonance" data-param="resonance" style="left:72.25rem;top:15.75rem;width:5.75rem;height:5.75rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">RESO</div></div>
-  <div class="apc-cell apc-screen" id="ctl-pool-status" style="left:1.5rem;top:23.5rem;width:26.75rem;height:1.75rem;">NO SAMPLES — DRAG FILES</div>
-  <button type="button" class="apc-cell apc-chip" id="ctl-pool-load" style="left:1.5rem;top:25.5rem;width:13rem;height:1.75rem;">LOAD</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-pool-clear" style="left:15.25rem;top:25.5rem;width:13rem;height:1.75rem;">CLEAR</button>
-  <div class="apc-cell apc-ctl-label" id="ctl-pool-count" style="left:1.5rem;top:27.5rem;width:26.75rem;height:1.25rem;">0 / 16 PADS LOADED · .WAV .AIFF .FLAC .OGG</div>
-  <div class="apc-cell apc-screen" id="ctl-conv-mode" style="left:1.5rem;top:29.5rem;width:8rem;height:1.75rem;">µ-LAW</div>
-  <div class="apc-cell apc-screen" id="ctl-conv-hint" style="left:9.75rem;top:29.5rem;width:18.5rem;height:1.75rem;">2-POLE LPF · Q 0.5–10</div>
-  <div class="apc-cell apc-ctl-label" id="ctl-nam-status" style="left:1.5rem;top:31.75rem;width:26.75rem;height:1.25rem;">NAM: NO MODEL — NATIVE DSP</div>
-  <button type="button" class="apc-cell apc-chip" id="ctl-nam-load" style="left:1.5rem;top:33.5rem;width:13rem;height:2rem;">LOAD .NAM</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-nam-bypass" style="left:15.25rem;top:33.5rem;width:13rem;height:2rem;">BYPASS</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-seq-chip" style="left:1.5rem;top:36rem;width:26.75rem;height:2.25rem;">NAM MATRIX PAGE</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-seqwin-chip" style="left:1.5rem;top:38.5rem;width:4.25rem;height:1.75rem;">SEQ</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-swingwin-chip" style="left:6rem;top:38.5rem;width:4.5rem;height:1.75rem;">SWING</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-progwin-chip" style="left:10.75rem;top:38.5rem;width:5.25rem;height:1.75rem;">PROGRAM</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-libwin-chip" style="left:16.25rem;top:38.5rem;width:5.25rem;height:1.75rem;">LIBRARY</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-anvil-chip" style="left:21.75rem;top:38.5rem;width:6.5rem;height:1.75rem;">ANVIL</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-refsys-chip" style="left:21.75rem;top:40.75rem;width:6.5rem;height:2.25rem;">REF SYS</button>
-  <div class="apc-cell apc-ctl-label" id="ctl-hint-1" style="left:1.5rem;top:40.75rem;width:19.75rem;height:1rem;">ALT-CLICK PAD = CAPTURE · SHIFT-RIGHT = CLEAR</div>
-  <div class="apc-cell apc-ctl-label" id="ctl-hint-3" style="left:1.5rem;top:42rem;width:19.75rem;height:1rem;">MIDI 36–51 = ACTIVE BANK · 52–99 = BANKS B–D</div>
+  <div class="apc-cell apc-knob" id="ctl-tuning" data-param="tuning" style="left:2.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">TUNE</div></div>
+  <div class="apc-cell apc-knob" id="ctl-decay" data-param="decay" style="left:9.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">DECAY</div></div>
+  <div class="apc-cell apc-knob" id="ctl-timestretch" data-param="timestretch" style="left:16.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">STRETCH</div></div>
+  <div class="apc-cell apc-knob" id="ctl-formant" data-param="formant" style="left:23.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">FORMANT</div></div>
+  <div class="apc-cell apc-knob" id="ctl-punch" data-param="punch" style="left:30.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">PUNCH</div></div>
+  <div class="apc-cell apc-knob" id="ctl-swing" data-param="swing" style="left:37.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">SWING</div></div>
+  <div class="apc-cell apc-knob" id="ctl-drive" data-param="drive" style="left:44.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">DRIVE</div></div>
+  <div class="apc-cell apc-knob" id="ctl-compand" data-param="compand" style="left:51.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">COMPAND</div></div>
+  <div class="apc-cell apc-knob" id="ctl-dac_jitter" data-param="dac_jitter" style="left:58.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">JITTER</div></div>
+  <div class="apc-cell apc-knob" id="ctl-filter_cutoff" data-param="filter_cutoff" style="left:65.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">CUTOFF</div></div>
+  <div class="apc-cell apc-knob" id="ctl-resonance" data-param="resonance" style="left:72.25rem;top:16.25rem;width:5.75rem;height:5.375rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">RESO</div></div>
+  <div class="apc-cell apc-screen" id="ctl-pool-status" style="left:1.5rem;top:23.375rem;width:26.75rem;height:1.25rem;">NO SAMPLES — DRAG FILES</div>
+  <button type="button" class="apc-cell apc-chip" id="ctl-pool-load" style="left:1.5rem;top:24.875rem;width:6.5rem;height:1.5rem;">LOAD</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-pool-clear" style="left:8.25rem;top:24.875rem;width:6.375rem;height:1.5rem;">CLEAR ALL</button>
+  <div class="apc-cell apc-ctl-label" id="ctl-pool-count" style="left:1.5rem;top:40.125rem;width:26.75rem;height:0.75rem;">0 / 16 PADS LOADED · .WAV .AIFF .FLAC .OGG</div>
+  <div class="apc-cell apc-screen" id="ctl-conv-mode" style="left:51.75rem;top:30.875rem;width:5rem;height:1.25rem;">µ-LAW</div>
+  <div class="apc-cell apc-screen" id="ctl-conv-hint" style="left:57rem;top:30.875rem;width:21.5rem;height:1.25rem;">2-POLE LPF · Q 0.5–10</div>
+  <div class="apc-cell apc-ctl-label" id="ctl-nam-status" style="left:51.75rem;top:23.375rem;width:26.75rem;height:1.25rem;">NAM: NO MODEL — NATIVE DSP</div>
+  <button type="button" class="apc-cell apc-chip" id="ctl-nam-load" style="left:51.75rem;top:24.875rem;width:8.75rem;height:1.5rem;">LOAD .NAM</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-nam-bypass" style="left:60.75rem;top:24.875rem;width:8.75rem;height:1.5rem;">BYPASS</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-seq-chip" style="left:69.75rem;top:24.875rem;width:8.75rem;height:1.5rem;">NAM MATRIX PAGE</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-seqwin-chip" style="left:1.5rem;top:37.875rem;width:4.25rem;height:1.875rem;">SEQ</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-swingwin-chip" style="left:6.0rem;top:37.875rem;width:4.25rem;height:1.875rem;">SWING</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-progwin-chip" style="left:10.5rem;top:37.875rem;width:4.25rem;height:1.875rem;">PROGRAM</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-libwin-chip" style="left:15.0rem;top:37.875rem;width:4.25rem;height:1.875rem;">LIBRARY</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-anvil-chip" style="left:19.5rem;top:37.875rem;width:4.25rem;height:1.875rem;">ANVIL</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-refsys-chip" style="left:24.0rem;top:37.875rem;width:4.25rem;height:1.875rem;">REF SYS</button>
+  <div class="apc-cell apc-ctl-label" id="ctl-hint-1" style="left:1.5rem;top:41rem;width:26.75rem;height:0.75rem;">DISK LIST: CLICK = LISTEN · DOUBLE-CLICK OR DRAG TO A PAD = LOAD</div>
+  <div class="apc-cell apc-ctl-label" id="ctl-hint-3" style="left:1.5rem;top:41.875rem;width:26.75rem;height:0.75rem;">ALT-CLICK PAD = CAPTURE · MIDI 36–51 = ACTIVE BANK · 52–99 = BANKS B–D</div>
   <button type="button" class="apc-cell apc-chip" id="ctl-bank-a" style="left:30.25rem;top:23.25rem;width:4.5rem;height:1.5rem;">BANK A</button>
   <button type="button" class="apc-cell apc-chip" id="ctl-bank-b" style="left:35.25rem;top:23.25rem;width:4.5rem;height:1.5rem;">BANK B</button>
   <button type="button" class="apc-cell apc-chip" id="ctl-bank-c" style="left:40.25rem;top:23.25rem;width:4.5rem;height:1.5rem;">BANK C</button>
@@ -1185,9 +1237,9 @@ body {
   <button type="button" class="apc-cell apc-pad" id="ctl-pad-02" data-pad="1" data-key="X" style="left:35.25rem;top:38.75rem;width:4.5rem;height:4rem;"><span class="apc-pad-tags"><span class="apc-pad-num">02</span><span class="apc-pad-led"></span></span><span class="apc-pad-name">KICK 2</span><span class="apc-pad-foot"><span class="apc-pad-key">X</span></span></button>
   <button type="button" class="apc-cell apc-pad" id="ctl-pad-03" data-pad="2" data-key="C" style="left:40.25rem;top:38.75rem;width:4.5rem;height:4rem;"><span class="apc-pad-tags"><span class="apc-pad-num">03</span><span class="apc-pad-led"></span></span><span class="apc-pad-name">SUB BASS</span><span class="apc-pad-foot"><span class="apc-pad-key">C</span></span></button>
   <button type="button" class="apc-cell apc-pad" id="ctl-pad-04" data-pad="3" data-key="V" style="left:45.25rem;top:38.75rem;width:4.5rem;height:4rem;"><span class="apc-pad-tags"><span class="apc-pad-num">04</span><span class="apc-pad-led"></span></span><span class="apc-pad-name">808 LOW</span><span class="apc-pad-foot"><span class="apc-pad-key">V</span></span></button>
-  <div class="apc-cell apc-flip" id="ctl-matrix_dest" data-param="matrix_dest" style="left:51.75rem;top:23.5rem;width:12.5rem;height:4.5rem;"><button type="button" class="apc-flip-cap"><span class="apc-flip-value">TIMESTRETCH</span></button><div class="apc-ctl-label">DESTINATION</div></div>
-  <div class="apc-cell apc-flip" id="ctl-engine_mode" data-param="engine_mode" style="left:64.75rem;top:23.5rem;width:13.75rem;height:4.5rem;"><button type="button" class="apc-flip-cap"><span class="apc-flip-value">MPC 60</span></button><div class="apc-ctl-label">ENGINE</div></div>
-  <div class="apc-cell apc-knob" id="ctl-matrix_amount" data-param="matrix_amount" style="left:58rem;top:28.75rem;width:14rem;height:14rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">AMOUNT · JOG</div></div>
+  <div class="apc-cell apc-flip" id="ctl-matrix_dest" data-param="matrix_dest" style="left:51.75rem;top:26.75rem;width:13.25rem;height:3.75rem;"><button type="button" class="apc-flip-cap"><span class="apc-flip-value">TIMESTRETCH</span></button><div class="apc-ctl-label">DESTINATION</div></div>
+  <div class="apc-cell apc-flip" id="ctl-engine_mode" data-param="engine_mode" style="left:65.25rem;top:26.75rem;width:13.25rem;height:3.75rem;"><button type="button" class="apc-flip-cap"><span class="apc-flip-value">MPC 60</span></button><div class="apc-ctl-label">ENGINE</div></div>
+  <div class="apc-cell apc-knob" id="ctl-matrix_amount" data-param="matrix_amount" style="left:59.875rem;top:32.5rem;width:10.5rem;height:10.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><span class="apc-knob-value"></span><div class="apc-ctl-label">AMOUNT · JOG</div></div>
   <div class="apc-grip" id="ctl-grip" title="Drag to resize"></div>
 </div>
 <script>
@@ -2536,6 +2588,18 @@ window.__juce__.invoke = function (name) {
 
   /* ------------------------------------------------------------- snapshots -- */
 
+  /* Messages keep their order, so a snapshot asked for after a click knows about it.
+     One asked for before the click still has the old pad and bank: keep ours. */
+  function pollSnapshot(then) {
+    var picks = state.picks || 0;
+    invoke("getSnapshot").then(function (snap) {
+      if (!snap) return;
+      if (picks !== (state.picks || 0)) { snap.bank = state.bank; snap.selectedPad = state.selectedPad; }
+      applySnapshot(snap);
+      if (then) then();
+    });
+  }
+
   function applySnapshot(snap) {
     state.snapshot = snap;
 
@@ -2563,6 +2627,14 @@ window.__juce__.invoke = function (name) {
     setText("ctl-lcd-bank", "P" + ((snap.program || 0) + 1) + " · BANK " + String.fromCharCode(65 + state.bank) +
                             " · " + loaded + " SAMPLES" +
                             (snap.seqRunning ? " · SEQ " + pad2(snap.seqNumber || 1) + (snap.recMode ? " REC" : "") : ""));
+
+    // Samples load in the background: show the wave when the selected pad's sample changes.
+    var shown = snap.padState || {}, slot = [snap.program, state.bank, state.selectedPad].join();
+    var sample = [!!(snap.padLoaded || [])[state.selectedPad], shown.sampleRef, shown.name].join();
+    var changed = state.sampleSlot === slot && state.sampleShown !== sample;
+    state.sampleSlot = slot;
+    state.sampleShown = sample;
+    if (changed) loadPadDetail();
 
     updatePads(snap);
     updateLcdPad(snap);
@@ -2646,7 +2718,7 @@ window.__juce__.invoke = function (name) {
 
     chip.classList.toggle("is-on", state.matrixOpen);
     chip.classList.toggle("is-armed", state.padEdit);
-    chip.textContent = state.matrixOpen ? "■ NAM" : "▶ NAM";
+    chip.textContent = state.matrixOpen ? "■ NAM MATRIX" : "▶ NAM MATRIX";
     chip.title = "NAM Matrix page. Click to open, right-click for per-pad edit.";
   }
 
@@ -2682,6 +2754,7 @@ window.__juce__.invoke = function (name) {
     }
 
     if (!snap.namError) node.removeAttribute("title");
+    el("ctl-nam-bypass").classList.toggle("is-on", status === "bypassed");
 
     if (node.textContent !== text) node.textContent = text;
   }
@@ -4239,6 +4312,7 @@ window.__juce__.invoke = function (name) {
         node.addEventListener("drop", function (e) {
           e.preventDefault();
           node.classList.remove("is-drop");
+          if (disks.drag) { selectPad(index, false, 0); diskLoad(disks.drag, index); return; }
           importDropped(index, e.dataTransfer && e.dataTransfer.files);
         });
 
@@ -4272,11 +4346,12 @@ window.__juce__.invoke = function (name) {
 
     if (state.snapshot) updateLcdPad(state.snapshot);
 
+    state.picks = (state.picks || 0) + 1;
     invoke("setSelectedPad", index);
 
     if (trigger) invoke("triggerPad", index, velocity);
 
-    if (changed) loadPadDetail();
+    if (changed) { loadPadDetail(); diskPaint(); }
 
     refreshMatrix();
     if (state.matrixOpen) drawWave();
@@ -4517,6 +4592,7 @@ window.__juce__.invoke = function (name) {
     ["a", "b", "c", "d"].forEach(function (letter, index) {
       on("ctl-bank-" + letter, function () {
         state.bank = index;
+        state.picks = (state.picks || 0) + 1;
         invoke("setBank", index);
         updateBankChips();
         loadPadDetail();
@@ -4634,7 +4710,7 @@ window.__juce__.invoke = function (name) {
     } else if (state.matrixOpen) {
       setText("ctl-wave-hint", state.padEdit
         ? "PAD EDIT · KNOBS + DRAG EDIT PAD · GROOVE: CLICK / WHEEL = MODE · DRAG = AMOUNT"
-        : "NAM MATRIX · CLICK SLOT · DRAG = AMOUNT · RIGHT-CLICK NAM = PAD EDIT");
+        : "NAM MATRIX · CLICK SLOT · DRAG = AMOUNT · RIGHT-CLICK NAM MATRIX = PAD EDIT");
     } else {
       setText("ctl-wave-hint", state.mode === "trim"
         ? "DRAG TRIM EDGES · ALT-CLICK PAD = MEMORY · SHIFT-RIGHT = CLEAR MEM"
@@ -4661,10 +4737,182 @@ window.__juce__.invoke = function (name) {
     if (node) node.addEventListener("click", function (e) { e.preventDefault(); handler(e); });
   }
 
+  /* ------------------------------------------------------------ disk list --
+     The sampler disks of the LIBRARY page (its "lib..." commands), on the main
+     page: click = listen, double-click or drag onto a pad = load. */
+
+  var disks = { sources: [], id: "", rows: [], sel: "", filter: "", drag: null, busy: false, asked: 0, shown: "" };
+
+  function lib(cmd, args) { return invoke("seq", "lib" + cmd, args || {}); }
+
+  function diskNode(tag, id, cls, at, text) {
+    var n = document.createElement(tag);
+    if (tag === "button") n.type = "button";
+    n.id = id; n.className = "apc-cell " + cls;
+    n.style.left = at[0] + "rem"; n.style.top = at[1] + "rem"; n.style.width = at[2] + "rem"; n.style.height = at[3] + "rem";
+    if (text) n.textContent = text;
+    document.querySelector(".apc-plate").appendChild(n);
+    return n;
+  }
+
+  function buildDisks() {
+    var mount = diskNode("button", "disk-mount", "apc-chip disk-chip", [14.875, 24.875, 6.5, 1.5], "MOUNT DISK");
+    mount.title = "Mount a sampler disk image or CD. It also appears on the LIBRARY page.";
+    var pad = diskNode("button", "disk-topad", "apc-chip disk-chip", [21.625, 24.875, 6.625, 1.5], "→ PAD 01");
+    pad.title = "Load the chosen sound onto the selected pad, or the chosen program as a kit from that pad on";
+    var back = diskNode("button", "disk-back", "apc-chip disk-chip", [1.5, 26.625, 5.25, 1.375], "◀ DISKS");
+    var find = diskNode("input", "disk-find", "disk-find", [7, 26.625, 21.25, 1.375]);
+    find.type = "text"; find.spellcheck = false;
+    var list = diskNode("div", "disk-list", "disk-list", [1.5, 28.25, 26.75, 9.25]);
+    list.tabIndex = 0;
+
+    on("disk-mount", function () {
+      invoke("chooseDisk").then(function (path) {
+        if (!path) return;
+        toast("READING THE DISK …");
+        lib("AddDisk", { path: path }).then(function (r) {
+          if (r && r.ok) { diskOpen(r.id); diskState(); } else toast(((r && r.error) || "COULD NOT MOUNT IT").toUpperCase());
+        });
+      });
+    });
+    on("disk-topad", function () { var row = diskRow(); if (row) diskLoad(row, state.selectedPad); });
+    on("disk-back", function () { diskOpen(""); });
+    find.addEventListener("input", function () { disks.filter = find.value; diskRows(); });
+    find.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { find.value = disks.filter = ""; diskRows(); find.blur(); }
+      if (e.key === "Enter") find.blur();
+      e.stopPropagation();
+    });
+    list.addEventListener("keydown", function (e) {
+      var rows = diskVisible(), at = rows.findIndex(function (x) { return x.id === disks.sel; });
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        var next = rows[clamp(at + (e.key === "ArrowDown" ? 1 : -1), 0, rows.length - 1)];
+        if (next) diskPick(next);
+      } else if (e.key === "Enter") { var row = diskRow(); if (row && row.kind === "disk") diskOpen(row.id); else if (row) diskLoad(row, state.selectedPad); }
+      else if (e.key === "Backspace") diskOpen("");
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    diskState();
+    window.setInterval(function () { if (!document.hidden) diskState(); }, 1500);
+  }
+
+  function diskState() {
+    lib("State").then(function (r) {
+      if (!r || !r.ok) { diskRows(); return; }
+      disks.sources = (r.sources || []).filter(function (s) { return s.kind === "disk"; });
+      if (disks.id && !disks.sources.some(function (s) { return s.id === disks.id; })) disks.id = "";
+      if (!disks.id) diskRows(); else if (disks.busy) diskOpen(disks.id);
+    });
+  }
+
+  function diskOpen(id) {
+    if (id !== disks.id) { disks.sel = ""; disks.filter = ""; el("disk-find").value = ""; }
+    disks.id = id; disks.busy = false; disks.rows = [];
+    if (!id) { diskRows(); return; }
+    var ticket = ++disks.asked;
+    lib("List", { source: id }).then(function (r) {
+      if (ticket !== disks.asked || disks.id !== id) return;
+      if (!r || !r.ok) { toast(((r && r.error) || "COULD NOT OPEN IT").toUpperCase()); disks.id = ""; diskRows(); return; }
+      if (r.mounting) {
+        if (r.disk && r.disk.error && !r.disk.busy) { toast(String(r.disk.error).toUpperCase()); disks.id = ""; } else disks.busy = true;
+        diskRows();
+        return;
+      }
+      disks.rows = (r.programs || []).map(function (p) { return { kind: "program", id: "p" + p.id, key: p.id, name: p.name, folder: p.folder, info: p.zones + "Z" }; })
+        .concat((r.samples || []).map(function (s) { return { kind: "sample", id: "s" + s.id, key: s.id, name: s.name, folder: s.folder, info: (s.stereo ? "ST " : "") + (s.rate / 1000).toFixed(1) + "k" }; }));
+      diskRows();
+    });
+  }
+
+  function diskVisible() {
+    var all = disks.id ? disks.rows : disks.sources.map(function (s) {
+      var d = s.disk || {};
+      return { kind: "disk", id: s.id, name: s.name, info: !s.exists ? "NOT FOUND" : d.busy ? "READING …" : d.mounted ? d.programs + "P " + d.samples + "S" : d.error ? "ERROR" : "" };
+    });
+    var words = disks.filter.toLowerCase().split(" ").filter(Boolean);
+    return all.filter(function (x) { var n = x.name.toLowerCase(); return words.every(function (w) { return n.indexOf(w) !== -1; }); });
+  }
+
+  function diskRow() { return diskVisible().filter(function (x) { return x.id === disks.sel; })[0]; }
+
+  function diskRows() {
+    var rows = diskVisible(), list = el("disk-list"), key = JSON.stringify([disks.id, disks.busy, disks.filter, rows.map(function (x) { return [x.id, x.name, x.info]; })]);
+    if (!list) return;
+    if (key === disks.shown) { diskPaint(); return; }       // nothing new: keep the place in the list
+    disks.shown = key;
+    var box = document.createDocumentFragment(), group = null;
+    rows.slice(0, 400).forEach(function (row) {
+      if (row.kind !== "disk" && row.kind + row.folder !== group) {
+        group = row.kind + row.folder;
+        var head = document.createElement("div");
+        head.className = "disk-group";
+        head.textContent = (row.kind === "program" ? "PROGRAMS" : "SAMPLES") + (row.folder ? " · " + row.folder.toUpperCase() : "");
+        box.appendChild(head);
+      }
+      var n = document.createElement("div"), name = document.createElement("span"), info = document.createElement("span");
+      n.className = "disk-row is-" + row.kind; n.row = row; n.title = row.name;
+      name.className = "disk-name"; name.textContent = row.name; info.className = "disk-info"; info.textContent = row.info;
+      n.appendChild(name); n.appendChild(info);
+      n.addEventListener("click", function () { if (row.kind === "disk") diskOpen(row.id); else diskPick(row); });
+      n.addEventListener("dblclick", function () { if (row.kind !== "disk") diskLoad(row, state.selectedPad); });
+      if (row.kind !== "disk") {
+        n.draggable = true;
+        n.addEventListener("dragstart", function (e) {
+          disks.sel = row.id; disks.drag = row; diskPaint();
+          e.dataTransfer.setData("text/plain", row.name);
+          e.dataTransfer.effectAllowed = "copy";
+        });
+        n.addEventListener("dragend", function () { disks.drag = null; });
+      }
+      box.appendChild(n);
+    });
+    if (!rows.length || rows.length > 400) {
+      var note = document.createElement("div");
+      note.className = "disk-note";
+      note.textContent = rows.length ? (rows.length - 400) + " MORE · TYPE ABOVE TO FIND THEM" : disks.busy ? "READING THE DISK …"
+        : disks.filter ? "NOTHING CALLED “" + disks.filter.toUpperCase() + "”" : disks.id ? "NO SOUNDS ON THIS DISK" : "NO DISKS YET · MOUNT DISK OPENS .ISO .BIN .IMG .HFE";
+      box.appendChild(note);
+    }
+    list.textContent = "";
+    list.appendChild(box);
+    diskPaint();
+  }
+
+  function diskPaint() {
+    if (!el("disk-topad")) return;
+    document.querySelectorAll(".disk-row").forEach(function (n) { n.classList.toggle("is-on", n.row.id === disks.sel); });
+    var row = diskRow(), open = disks.sources.filter(function (s) { return s.id === disks.id; })[0];
+    setText("disk-topad", (row && row.kind === "program" ? "→ KIT " : "→ PAD ") + pad2(state.selectedPad + 1));
+    el("disk-topad").disabled = !row || row.kind === "disk";
+    el("disk-back").disabled = !disks.id;
+    el("disk-find").placeholder = open ? "FIND ON " + open.name : "FIND A DISK";
+  }
+
+  function diskPick(row) {
+    disks.sel = row.id;
+    diskPaint();
+    var node = document.querySelector(".disk-row.is-on");
+    if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest" });
+    if (row.kind === "sample") lib("Preview", { source: disks.id, sample: row.key }).then(function (r) { if (r && !r.ok) toast(String(r.error).toUpperCase()); });
+  }
+
+  function diskLoad(row, pad) {
+    var args = { source: disks.id, pad: state.bank * 16 + pad };
+    args[row.kind === "program" ? "diskProgram" : "sample"] = row.key;
+    toast("LOADING " + row.name + " …");
+    lib("Load", args).then(function (r) {
+      if (!r || !r.ok) { toast(((r && r.error) || "IT DID NOT LOAD").toUpperCase()); return; }
+      toast(row.name + (row.kind === "program" ? " → KIT FROM PAD " : " → PAD ") + pad2(pad + 1) + (row.kind === "program" && r.loaded ? " · " + r.loaded + " PADS" : ""));
+      loadPadDetail();
+    });
+  }
+
   /* ----------------------------------------------------------------- boot ---- */
 
   function boot() {
     if (window.APC) window.APC.mountKit(document);
+    buildDisks();
 
     Object.keys(PARAMS).forEach(bindKnob);
 
@@ -4719,19 +4967,12 @@ window.__juce__.invoke = function (name) {
     drawMeter({});
     drawWave();
 
-    invoke("getSnapshot").then(function (snap) {
-      if (snap) {
-        applySnapshot(snap);
-        loadPadDetail();
-      }
-    });
+    pollSnapshot(loadPadDetail);
 
     refreshMatrix();
 
     window.setInterval(function () {
-      invoke("getSnapshot").then(function (snap) {
-        if (snap) applySnapshot(snap);
-      });
+      pollSnapshot();
     }, 180);
   }
 
