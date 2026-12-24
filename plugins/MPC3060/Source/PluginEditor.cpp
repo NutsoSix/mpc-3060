@@ -341,7 +341,7 @@ MPC3060AudioProcessorEditor::MPC3060AudioProcessorEditor (MPC3060AudioProcessor&
     webView->goToURL (juce::WebBrowserComponent::getResourceProviderRoot());
 
     // Pop-out windows that were open when the plugin window last closed.
-    for (const auto* page : { "seq", "swing", "program", "library", "refsys" })
+    for (const auto* page : { "seq", "swing", "program", "anvil", "library", "refsys" })
         if ((bool) audioProcessor.apvts.state.getProperty (juce::Identifier (juce::String ("open_") + page), false))
         {
             const juce::String name (page);
@@ -380,7 +380,7 @@ juce::DocumentWindow* MPC3060AudioProcessorEditor::ownWindowFor (const juce::Str
 
 void MPC3060AudioProcessorEditor::openPopWindow (const juce::String& pageIn)
 {
-    static const std::vector<MainPages::Tab> tabs { { "", "PADS" }, { "seq", "SEQUENCE" }, { "swing", "SWING" }, { "program", "PROGRAM" }, { "library", "LIBRARY" }, { "refsys", "REF SYS" } };
+    static const std::vector<MainPages::Tab> tabs { { "", "PADS" }, { "seq", "SEQUENCE" }, { "swing", "SWING" }, { "program", "PROGRAM" }, { "anvil", "ANVIL" }, { "library", "LIBRARY" }, { "refsys", "REF SYS" } };
     juce::String page ("seq");
     for (const auto& t : tabs)
         if (t.page == pageIn && pageIn.isNotEmpty()) page = pageIn;
@@ -453,7 +453,7 @@ void MPC3060AudioProcessorEditor::openOwnWindow (const juce::String& pageIn)
     }
 
     // 1.7.0 fix: "library" was missing here, so LIBRARY opened the SEQUENCE window.
-    const auto page = (pageIn == "swing" || pageIn == "program" || pageIn == "library") ? pageIn : juce::String ("seq");
+    const auto page = (pageIn == "swing" || pageIn == "program" || pageIn == "library" || pageIn == "anvil") ? pageIn : juce::String ("seq");
 
     if (auto it = popWindows.find (page); it != popWindows.end() && it->second != nullptr)
     {

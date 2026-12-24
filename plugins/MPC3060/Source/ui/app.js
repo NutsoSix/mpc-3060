@@ -2659,6 +2659,7 @@
     bindPage("ctl-swingwin-chip", "swing");
     bindPage("ctl-progwin-chip", "program");
     bindPage("ctl-libwin-chip", "library");
+    bindPage("ctl-anvil-chip", "anvil");
     bindPage("ctl-refsys-chip", "refsys");
 
     on("ctl-nam-bypass", function () {

@@ -1157,10 +1157,11 @@ body {
   <button type="button" class="apc-cell apc-chip" id="ctl-nam-load" style="left:1.5rem;top:33.5rem;width:13rem;height:2rem;">LOAD .NAM</button>
   <button type="button" class="apc-cell apc-chip" id="ctl-nam-bypass" style="left:15.25rem;top:33.5rem;width:13rem;height:2rem;">BYPASS</button>
   <button type="button" class="apc-cell apc-chip" id="ctl-seq-chip" style="left:1.5rem;top:36rem;width:26.75rem;height:2.25rem;">NAM MATRIX PAGE</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-seqwin-chip" style="left:1.5rem;top:38.5rem;width:6.25rem;height:1.75rem;">SEQUENCE</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-swingwin-chip" style="left:8.25rem;top:38.5rem;width:6.25rem;height:1.75rem;">SWING</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-progwin-chip" style="left:15rem;top:38.5rem;width:6.25rem;height:1.75rem;">PROGRAM</button>
-  <button type="button" class="apc-cell apc-chip" id="ctl-libwin-chip" style="left:21.75rem;top:38.5rem;width:6.5rem;height:1.75rem;">LIBRARY</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-seqwin-chip" style="left:1.5rem;top:38.5rem;width:4.25rem;height:1.75rem;">SEQ</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-swingwin-chip" style="left:6rem;top:38.5rem;width:4.5rem;height:1.75rem;">SWING</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-progwin-chip" style="left:10.75rem;top:38.5rem;width:5.25rem;height:1.75rem;">PROGRAM</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-libwin-chip" style="left:16.25rem;top:38.5rem;width:5.25rem;height:1.75rem;">LIBRARY</button>
+  <button type="button" class="apc-cell apc-chip" id="ctl-anvil-chip" style="left:21.75rem;top:38.5rem;width:6.5rem;height:1.75rem;">ANVIL</button>
   <button type="button" class="apc-cell apc-chip" id="ctl-refsys-chip" style="left:21.75rem;top:40.75rem;width:6.5rem;height:2.25rem;">REF SYS</button>
   <div class="apc-cell apc-ctl-label" id="ctl-hint-1" style="left:1.5rem;top:40.75rem;width:19.75rem;height:1rem;">ALT-CLICK PAD = CAPTURE · SHIFT-RIGHT = CLEAR</div>
   <div class="apc-cell apc-ctl-label" id="ctl-hint-3" style="left:1.5rem;top:42rem;width:19.75rem;height:1rem;">MIDI 36–51 = ACTIVE BANK · 52–99 = BANKS B–D</div>
@@ -4534,6 +4535,7 @@ window.__juce__.invoke = function (name) {
     bindPage("ctl-swingwin-chip", "swing");
     bindPage("ctl-progwin-chip", "program");
     bindPage("ctl-libwin-chip", "library");
+    bindPage("ctl-anvil-chip", "anvil");
     bindPage("ctl-refsys-chip", "refsys");
 
     on("ctl-nam-bypass", function () {

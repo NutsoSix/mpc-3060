@@ -561,11 +561,11 @@
     {
       "id": "seqwin-chip",
       "component": "chip",
-      "label": "SEQUENCE",
+      "label": "SEQ",
       "cell": {
         "x": 1.5,
         "y": 38.5,
-        "w": 6.25,
+        "w": 4.25,
         "h": 1.75
       }
     },
@@ -574,9 +574,9 @@
       "component": "chip",
       "label": "SWING",
       "cell": {
-        "x": 8.25,
+        "x": 6.0,
         "y": 38.5,
-        "w": 6.25,
+        "w": 4.5,
         "h": 1.75
       }
     },
@@ -585,9 +585,9 @@
       "component": "chip",
       "label": "PROGRAM",
       "cell": {
-        "x": 15.0,
+        "x": 10.75,
         "y": 38.5,
-        "w": 6.25,
+        "w": 5.25,
         "h": 1.75
       }
     },
@@ -595,6 +595,17 @@
       "id": "libwin-chip",
       "component": "chip",
       "label": "LIBRARY",
+      "cell": {
+        "x": 16.25,
+        "y": 38.5,
+        "w": 5.25,
+        "h": 1.75
+      }
+    },
+    {
+      "id": "anvil-chip",
+      "component": "chip",
+      "label": "ANVIL",
       "cell": {
         "x": 21.75,
         "y": 38.5,
